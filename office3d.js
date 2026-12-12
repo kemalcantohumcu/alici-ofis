@@ -5,6 +5,8 @@ import {FBXLoader} from 'https://esm.sh/three@0.160.0/examples/jsm/loaders/FBXLo
 import {GLTFLoader} from 'https://esm.sh/three@0.160.0/examples/jsm/loaders/GLTFLoader.js';
 import {clone} from 'https://esm.sh/three@0.160.0/examples/jsm/utils/SkeletonUtils.js';
 
+// ALICIDAN AI OFFICE V9 FINAL
+
 const host = document.getElementById('view');
 const scene = new T.Scene();
 scene.background = new T.Color(0x182738);
@@ -18,6 +20,7 @@ renderer.toneMapping = T.ACESFilmicToneMapping;
 renderer.toneMappingExposure = 1.15;
 renderer.shadowMap.enabled = true;
 renderer.shadowMap.type = T.PCFSoftShadowMap;
+
 host.replaceChildren(renderer.domElement);
 
 const controls = new OrbitControls(camera,renderer.domElement);
@@ -33,14 +36,19 @@ const sun = new T.DirectionalLight(0xffefd9,2.4);
 sun.position.set(-8,18,9);
 sun.castShadow = true;
 sun.shadow.mapSize.set(2048,2048);
+
 Object.assign(sun.shadow.camera,{
  left:-17,right:17,top:17,bottom:-17
 });
+
 scene.add(sun);
 
 const mat = (c,o=1) => new T.MeshStandardMaterial({
- color:c,transparent:o<1,opacity:o,
- depthWrite:o===1,roughness:.65
+ color:c,
+ transparent:o<1,
+ opacity:o,
+ depthWrite:o===1,
+ roughness:.65
 });
 
 const wood=mat(0xb68c60);
@@ -72,6 +80,8 @@ function box(x,y,z,w,h,d,m,p){
  return mesh(new T.BoxGeometry(w,h,d),m,x,y,z,p);
 }
 
+// OFIS ZEMINI VE DUVARLAR
+
 box(0,-.2,0,24,.4,19,mat(0xc4b49d));
 
 for(let i=0;i<24;i++){
@@ -95,6 +105,7 @@ function wall(x,z,w,d){
 function room(x,w){
  wall(x,-3.7,w-1.3,.07);
  wall(x+w/2,-6.6,.07,5.8);
+
  for(const xx of [x-w/2,x+w/2]){
   box(xx,1.35,-3.7,.08,2.7,.08,dark);
  }
@@ -110,6 +121,11 @@ const furniture=[];
 const people=[];
 const rigs=[];
 const failures=[];
+
+const SEAT_DISTANCE=.90;
+const HIP_HEIGHT=.56;
+
+// PERSONEL ETIKETLERI
 
 function label(id,title,x,y,z){
  const b=document.createElement('button');
@@ -133,15 +149,23 @@ function label(id,title,x,y,z){
 
  b.onclick=()=>window.inspect?.(id);
  host.append(b);
- labels.push({id,b,v:new T.Vector3(x,y,z)});
+
+ labels.push({
+  id,b,
+  v:new T.Vector3(x,y,z)
+ });
 }
+
+// MASALAR VE SANDALYELER
 
 function chair(x,z,angle=0){
  furniture.push({
   kind:'chair',
   x,z,
   angle:angle+Math.PI,
-  w:.76,h:1.05,d:.76
+  w:.76,
+  h:1.05,
+  d:.76
  });
 }
 
@@ -150,10 +174,13 @@ function desk(x,z,w=2.6,angle=0){
   kind:'desk',
   x,z,
   angle:angle+Math.PI,
-  w,h:.83,d:1.2
+  w,
+  h:.83,
+  d:1.2
  });
 
  const g=new T.Group();
+
  g.position.set(x,0,z);
  g.rotation.y=angle;
  scene.add(g);
@@ -161,22 +188,28 @@ function desk(x,z,w=2.6,angle=0){
  box(0,1.11,-.25,.75,.45,.08,dark,g);
  box(0,1.11,-.20,.68,.36,.03,blue,g);
  box(0,.94,-.25,.07,.18,.10,dark,g);
+
  box(0,.86,.24,.65,.035,.22,dark,g);
+
  box(w/2-.25,.94,.1,.15,.2,.15,white,g);
  box(-w/2+.35,.87,.1,.3,.035,.35,paper,g);
 
  chair(
-  x+Math.sin(angle)*1.25,
-  z+Math.cos(angle)*1.25,
+  x+Math.sin(angle)*SEAT_DISTANCE,
+  z+Math.cos(angle)*SEAT_DISTANCE,
   angle
  );
 }
 
+// GERCEK INSAN MODELLERI
+
 function human(x,z,f,id,angle=Math.PI){
  const g=new T.Group();
+
  g.position.set(x,0,z);
  g.rotation.y=angle;
  g.userData.id=id;
+
  scene.add(g);
  targets.push(g);
 
@@ -199,12 +232,16 @@ const employees=[
 ];
 
 for(const [id,n,x,z,f] of employees){
+
  desk(x,z);
- human(x,z+1.25,f,id);
- label(id,n,x,1.85,z+1.25);
+
+ human(x,z+SEAT_DISTANCE,f,id);
+
+ label(id,n,x,1.85,z+SEAT_DISTANCE);
 
  box(x-1.5,.9,z,.07,1.8,2.4,mat(0x8196a4));
  box(x,.99,z-.67,2.8,.55,.07,mat(0x8196a4));
+
  box(x+1.5,.55,z,.055,1.1,1.8,glass);
  box(x-1.5,1.82,z,.08,.04,2.4,dark);
 
@@ -217,17 +254,47 @@ for(const [id,n,x,z,f] of employees){
  box(x,2.55,z,2.1,.055,.12,warm);
 }
 
-// Patron ve genel müdür
+// PATRON ODASI
 
 desk(-8,-6.1,3.6,Math.PI);
-human(-8,-7.35,false,'boss',0);
-label('boss','Patron',-8,1.85,-7.35);
+
+human(
+ -8,
+ -6.1-SEAT_DISTANCE,
+ false,
+ 'boss',
+ 0
+);
+
+label(
+ 'boss',
+ 'Patron',
+ -8,
+ 1.85,
+ -6.1-SEAT_DISTANCE
+);
+
+// GENEL MUDUR ODASI
 
 desk(0,-6.1,3.6,Math.PI);
-human(0,-7.35,false,'ceo',0);
-label('ceo','Genel Müdür',0,1.85,-7.35);
 
-// Yönetim kurulu
+human(
+ 0,
+ -6.1-SEAT_DISTANCE,
+ false,
+ 'ceo',
+ 0
+);
+
+label(
+ 'ceo',
+ 'Genel Müdür',
+ 0,
+ 1.85,
+ -6.1-SEAT_DISTANCE
+);
+
+// YONETIM KURULU
 
 box(8,.83,-6.6,4.4,.15,2,wood);
 box(8,.4,-6.6,.5,.8,.5,dark);
@@ -237,23 +304,34 @@ for(let x=6.5;x<=9.5;x+=1){
  chair(x,-8,Math.PI);
 }
 
-label('meeting','Kolpa Holding - Yönetim Kurulu',8,2.9,-6.5);
+label(
+ 'meeting',
+ 'Kolpa Holding - Yönetim Kurulu',
+ 8,2.9,-6.5
+);
 
-const meetingScreen=box(8,1.65,-9.32,3.8,1.7,.09,dark);
+const meetingScreen=box(
+ 8,1.65,-9.32,3.8,1.7,.09,dark
+);
+
 meetingScreen.userData.id='meeting';
 targets.push(meetingScreen);
 
 box(8,1.65,-9.25,3.55,1.45,.025,blue);
 
-const meetingTable=box(8,.92,-6.6,4.35,.025,1.95,wood);
+const meetingTable=box(
+ 8,.92,-6.6,4.35,.025,1.95,wood
+);
+
 meetingTable.userData.id='meeting';
 targets.push(meetingTable);
 
-// Mimari detaylar
+// MIMARI DETAYLAR
 
 const carpet=mat(0x52636b);
 
 for(const x of [-8,0,8]){
+
  box(x,.035,-6.5,6.4,.035,5.2,carpet);
 
  for(const z of [-9.25,-3.75]){
@@ -268,6 +346,7 @@ for(const x of [-8,0,8]){
 }
 
 for(const x of [-8,0]){
+
  box(x-2.5,.55,-8.7,1.4,1.1,.55,wood);
 
  for(let j=0;j<3;j++){
@@ -286,19 +365,23 @@ for(let i=0;i<18;i++){
  box(-10.5+i*1.2,.025,6.25,1.15,.015,.08,brass);
 }
 
-// Model yükleyicileri
+// MODEL YUKLEYICILERI
 
 const fbx=new FBXLoader();
 const gltf=new GLTFLoader();
 const tex=new T.TextureLoader();
 
 function fit(obj,w,h,d){
+
  obj.updateMatrixWorld(true);
 
  const b=new T.Box3().setFromObject(obj);
  const s=b.getSize(new T.Vector3());
 
- obj.scale.multiplyScalar(h/Math.max(s.y,.001));
+ obj.scale.multiplyScalar(
+  h/Math.max(s.y,.001)
+ );
+
  obj.updateMatrixWorld(true);
 
  const bb=new T.Box3().setFromObject(obj);
@@ -321,25 +404,35 @@ function shadows(obj){
 }
 
 async function loadFurniture(kind){
+
  try{
+
   const a=(await gltf.loadAsync(
    './assets/'+kind+'.glb'
   )).scene;
 
   for(const f of furniture.filter(v=>v.kind===kind)){
+
    const g=new T.Group();
+
    g.position.set(f.x,0,f.z);
    g.rotation.y=f.angle;
+
    scene.add(g);
 
-   const o=fit(a.clone(true),f.w,f.h,f.d);
+   const o=fit(
+    a.clone(true),
+    f.w,f.h,f.d
+   );
 
    if(kind==='desk'){
+
     const b=new T.Box3().setFromObject(o);
     const s=b.getSize(new T.Vector3());
 
     const wrap=new T.Group();
     wrap.add(o);
+
     wrap.scale.set(
      f.w/Math.max(s.x,.001),
      1,
@@ -347,28 +440,38 @@ async function loadFurniture(kind){
     );
 
     g.add(wrap);
+
    }else{
+
     g.add(o);
+
    }
 
    shadows(g);
   }
+
  }catch(e){
+
   failures.push(kind);
   console.error(kind,e);
+
  }
 }
 
-// Yeni dekorasyon modelleri
+// DEKORASYON
 
 async function loadDecor(kind,placements){
+
  try{
+
   const base=(await gltf.loadAsync(
    './assets/'+kind+'.glb'
   )).scene;
 
   for(const [x,z,w,h,d,angle] of placements){
+
    const o=base.clone(true);
+
    o.updateMatrixWorld(true);
 
    const b=new T.Box3().setFromObject(o);
@@ -382,16 +485,20 @@ async function loadDecor(kind,placements){
    let factor;
 
    if(kind==='rug'){
+
     factor=Math.min(
      localW/Math.max(size.x,.001),
      localD/Math.max(size.z,.001)
     );
+
    }else{
+
     factor=Math.min(
      localW/Math.max(size.x,.001),
      h/Math.max(size.y,.001),
      localD/Math.max(size.z,.001)
     );
+
    }
 
    o.scale.multiplyScalar(factor);
@@ -405,19 +512,26 @@ async function loadDecor(kind,placements){
    );
 
    const g=new T.Group();
+
    g.position.set(x,.045,z);
    g.rotation.y=angle;
+
    g.add(o);
    scene.add(g);
+
    shadows(g);
+
   }
+
  }catch(e){
+
   failures.push(kind);
   console.error('Dekor:',kind,e);
+
  }
 }
 
-// Karakter iskeletleri
+// KARAKTER ISKELETLERI
 
 const mapping={
  hip:'Hips',
@@ -429,6 +543,7 @@ const mapping={
 };
 
 for(const [s,side] of [['l','Left'],['r','Right']]){
+
  for(const [a,b] of Object.entries({
   shoulder:'Shoulder',
   upperarm:'Arm',
@@ -439,18 +554,25 @@ for(const [s,side] of [['l','Left'],['r','Right']]){
   foot:'Foot',
   ball:'ToeBase'
  })){
+
   mapping[a+'_'+s]=side+b;
+
  }
 }
 
 function bones(obj){
+
  const m={};
 
  obj.traverse(o=>{
+
   if(o.isBone){
+
    m[o.name.replace(/^.*[:|]/,'')
     .replace(/^mixamorig/,'')]=o;
+
   }
+
  });
 
  return m;
@@ -461,22 +583,30 @@ function worldQ(o){
 }
 
 function restMap(m){
+
  return Object.fromEntries(
   Object.entries(m).map(([k,o])=>[k,worldQ(o)])
  );
+
 }
 
 let motion=null;
 let typingMotion=null;
 
+// ANIMASYONLAR
+
 async function loadMotion(kind='idle'){
+
  try{
+
   const src=await fbx.loadAsync(
    './assets/'+kind+'.fbx'
   );
 
   const sb=bones(src);
+
   src.updateMatrixWorld(true);
+
   const rest=restMap(sb);
   const mixer=new T.AnimationMixer(src);
 
@@ -495,13 +625,19 @@ async function loadMotion(kind='idle'){
   }
 
  }catch(e){
+
   failures.push(kind+' animasyonu');
   console.error(e);
+
  }
 }
 
+// INSAN MODELLERI VE DOKULAR
+
 async function loadPerson(key){
+
  try{
+
   const a=await fbx.loadAsync(
    './assets/'+key+'/model.fbx'
   );
@@ -515,28 +651,38 @@ async function loadPerson(key){
   let normal=null;
 
   try{
+
    normal=await tex.loadAsync(
     './assets/'+key+'/normal.jpg'
    );
+
   }catch(e){
+
    console.warn('Normal doku yok:',key);
+
   }
 
   a.traverse(o=>{
+
    if(o.isMesh){
+
     o.material=new T.MeshStandardMaterial({
      map:color,
      normalMap:normal,
      roughness:.82,
      side:T.DoubleSide
     });
+
    }
+
   });
 
   for(const p of people.filter(v=>v.key===key)){
+
    const o=clone(a);
 
    fit(o,1,1.75,1);
+
    p.g.add(o);
    shadows(o);
 
@@ -546,20 +692,25 @@ async function loadPerson(key){
    const rest=restMap(tb);
 
    rigs.push({p,o,tb,rest});
+
   }
 
  }catch(e){
+
   failures.push(key);
   console.error(key,e);
+
  }
 }
 
-// Oturma ve çalışma animasyonu
+// OTURMA VE CALISMA ANIMASYONU
 
 function pose(){
+
  if(!motion)return;
 
  for(const r of rigs){
+
   const {p,tb,rest}=r;
 
   const active=
@@ -570,6 +721,7 @@ function pose(){
   active.src.updateMatrixWorld(true);
 
   for(const [target,source] of Object.entries(mapping)){
+
    const t=tb[target];
    const s=active.sb[source];
 
@@ -587,6 +739,7 @@ function pose(){
     .multiply(yaw.clone().invert());
 
    const desired=delta.multiply(rest[target]);
+
    const parentQ=worldQ(t.parent);
 
    t.quaternion.copy(
@@ -594,23 +747,29 @@ function pose(){
    );
 
    t.updateMatrixWorld(true);
+
   }
 
   if(tb.hip){
+
    const hip=tb.hip.getWorldPosition(
     new T.Vector3()
    );
 
-   p.g.position.y+=.56-hip.y;
+   p.g.position.y+=HIP_HEIGHT-hip.y;
+
    p.g.updateMatrixWorld(true);
+
   }
+
  }
 }
 
-// Karakter ve toplantı seçimi
+// TIKLANABILIR PERSONEL VE ODALAR
 
 const ray=new T.Raycaster();
 const pointer=new T.Vector2();
+
 let down;
 
 renderer.domElement.addEventListener(
@@ -621,6 +780,7 @@ renderer.domElement.addEventListener(
 
 renderer.domElement.addEventListener(
  'pointerup',e=>{
+
   if(!down||
    Math.hypot(
     e.clientX-down[0],
@@ -639,18 +799,22 @@ renderer.domElement.addEventListener(
   const hits=ray.intersectObjects(targets,true);
 
   if(hits.length){
+
    let o=hits[0].object;
 
    while(o&&!o.userData.id)o=o.parent;
 
    if(o)window.inspect?.(o.userData.id);
+
   }
+
  }
 );
 
-// Kamera ve ekran
+// KAMERA VE EKRAN
 
 function resize(){
+
  if(!host.clientWidth||!host.clientHeight)return;
 
  renderer.setSize(
@@ -659,10 +823,13 @@ function resize(){
  );
 
  camera.aspect=host.clientWidth/host.clientHeight;
+
  camera.updateProjectionMatrix();
+
 }
 
 new ResizeObserver(resize).observe(host);
+
 resize();
 
 const zin=document.getElementById('zin');
@@ -670,40 +837,57 @@ const zout=document.getElementById('zout');
 const reset=document.getElementById('reset');
 
 if(zin)zin.onclick=()=>{
+
  camera.position.lerp(controls.target,.15);
+
 };
 
 if(zout)zout.onclick=()=>{
+
  camera.position.sub(controls.target)
   .multiplyScalar(1.18)
   .add(controls.target);
+
 };
 
 if(reset)reset.onclick=()=>{
+
  camera.position.set(18,25,28);
+
  controls.target.set(0,0,0);
+
+ controls.update();
+
 };
 
 const clock=new T.Clock();
 
 function tick(){
+
  requestAnimationFrame(tick);
 
  const dt=Math.min(clock.getDelta(),.05);
 
  if(motion){
+
   motion.mixer.update(dt);
+
   if(typingMotion)typingMotion.mixer.update(dt);
+
   pose();
+
  }
 
  controls.update();
+
  renderer.render(scene,camera);
 
  for(const l of labels){
+
   const st=l.b.querySelector('.status');
 
   if(st){
+
    const t=window.officeStatus?.[l.id]
     ||'Görev bekliyor';
 
@@ -711,6 +895,7 @@ function tick(){
 
    st.style.color=t==='Görev atandı'
     ?'#62db9a':'#f3c75b';
+
   }
 
   const v=l.v.clone().project(camera);
@@ -722,20 +907,26 @@ function tick(){
    (-v.y*.5+.5)*host.clientHeight+'px';
 
   l.b.style.display=v.z<1?'block':'none';
+
  }
+
 }
 
 requestAnimationFrame(tick);
 
-// V8 dekorasyon ve karakter yüklemeleri
+// V9 FINAL DEKORASYON YERLESIMI
 
 const assetStatus=document.getElementById('assetStatus');
 
 if(assetStatus){
- assetStatus.textContent='3D Ofis V8 yükleniyor...';
+
+ assetStatus.textContent='3D Ofis V9 yükleniyor...';
+
 }
 
 Promise.all([
+
+ // Gercek agac modelleri
 
  loadDecor('tree',[
   [-11,-2.7,1.8,2.8,1.8,0],
@@ -745,17 +936,25 @@ Promise.all([
   [-10.5,-8,1.4,2.4,1.4,0]
  ]),
 
+ // Sehpa
+
  loadDecor('table',[
   [-4.5,6.5,1.8,.75,1.2,0]
  ]),
 
+ // Koltuk ofise bakiyor
+
  loadDecor('couch',[
-  [-4.5,8.2,4.4,1.8,2.4,0]
+  [-4.5,8.2,4.4,1.8,2.4,Math.PI]
  ]),
 
+ // Mutfak ofise bakiyor
+
  loadDecor('kitchen',[
-  [-10.4,6.1,2.7,2.8,4.2,Math.PI/2]
+  [-10.4,6.1,2.7,2.8,4.2,-Math.PI/2]
  ]),
+
+ // Halilar
 
  loadDecor('rug',[
   [-4.5,7.3,5.3,.12,4,0],
@@ -764,15 +963,22 @@ Promise.all([
 
  loadFurniture('desk'),
  loadFurniture('chair'),
+
  loadMotion(),
  loadMotion('typing'),
 
  ...['eric','carla','claudia'].map(loadPerson)
 
 ]).then(()=>{
+
  if(assetStatus){
+
   assetStatus.textContent=failures.length
+
    ?'Bazı varlıklar yüklenemedi: '+failures.join(', ')
-   :'3D Ofis V8 - Modeller yüklendi';
+
+   :'3D Ofis V9 - Final';
+
  }
+
 });
