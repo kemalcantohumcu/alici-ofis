@@ -1,0 +1,229 @@
+
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Alıcıdan Virtual Office</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#101827;color:white;font-family:Arial,sans-serif}
+header{display:flex;align-items:center;justify-content:space-between;padding:16px;gap:10px}
+h2{font-size:17px;margin:0}
+small{color:#94a3b8}
+button{background:#263b55;color:white;border:1px solid #425773;border-radius:8px;padding:9px 13px;cursor:pointer}
+.stage{overflow:auto;background:radial-gradient(ellipse,#34465d,#101827)}
+svg{display:block;width:100%;min-width:650px;transition:width .3s}
+.worker{cursor:pointer}
+.worker:hover .deskTop{fill:#e9cda7}
+.typing{animation:type .45s infinite alternate;transform-box:fill-box;transform-origin:center}
+@keyframes type{to{transform:translateY(3px)}}
+.screen{animation:glow 3s infinite alternate}
+@keyframes glow{to{fill:#6ddce9}}
+.head{animation:bob 2s infinite alternate;transform-box:fill-box;transform-origin:center}
+@keyframes bob{to{transform:translateY(2px)}}
+#info{margin:12px;padding:15px;background:#1b293e;border:1px solid #34445c;border-radius:12px;line-height:1.6}
+.legend{display:flex;gap:18px;flex-wrap:wrap;padding:12px;font-size:11px;color:#94a3b8}
+</style>
+</head>
+<body>
+<header>
+<div>
+<h2>ALICIDAN • VIRTUAL OFFICE</h2>
+<small>3D görünümlü açık ofis · Simülasyon</small>
+</div>
+<div>
+<button onclick="zoom(-10)">−</button>
+<button onclick="zoom(10)">+</button>
+</div>
+</header>
+
+<div class="stage">
+<svg id="office" viewBox="0 0 1000 690">
+<defs>
+<linearGradient id="floor" x2="0" y2="1">
+<stop stop-color="#e4d8c5"/>
+<stop offset="1" stop-color="#b9a48b"/>
+</linearGradient>
+<filter id="shadow">
+<feDropShadow dx="3" dy="6" stdDeviation="4" flood-opacity=".22"/>
+</filter>
+</defs>
+<g id="scene"></g>
+</svg>
+</div>
+
+<div class="legend">
+<span>● Animasyonlu çalışanlar</span>
+<span>● İncelemek için masaya tıkla</span>
+<span>● API bağlantısı kapalı</span>
+</div>
+
+<div id="info">
+<strong>Genel Müdür Ofisi</strong><br>
+<small>Bir çalışana tıklayarak departmanını inceleyebilirsin.</small>
+</div>
+
+<script>
+const staff=[
+["Genel Müdür","Ekip koordinasyonu","#344c78",1,1],
+["Patron","Son karar ve onay","#263238",7,1],
+["Yazılım","Site ve uygulama geliştirme","#2563eb",1,4],
+["Tasarım","Arayüz ve kullanıcı deneyimi","#9333ea",4,4],
+["Araştırma","Pazar ve rakip analizi","#0891b2",7,4],
+["Güvenlik","Risk ve güvenlik kontrolü","#dc2626",1,7],
+["Test","Hata ve kalite kontrolü","#d97706",4,7],
+["Pazarlama","Gelir ve büyüme stratejisi","#059669",7,7]
+];
+
+const scene=document.getElementById("scene");
+const ns="http://www.w3.org/2000/svg";
+
+function p(x,y,z=0){
+return [500+(x-y)*43,115+(x+y)*23-z];
+}
+
+function el(tag,attrs,parent=scene){
+const e=document.createElementNS(ns,tag);
+Object.entries(attrs).forEach(([k,v])=>e.setAttribute(k,v));
+parent.appendChild(e);
+return e;
+}
+
+function poly(points,fill,parent=scene,cls=""){
+return el("polygon",{
+points:points.map(a=>p(...a).join(",")).join(" "),
+fill,stroke:"#00000018","stroke-width":1,class:cls
+},parent);
+}
+
+function box(x,y,w,d,h,z,color,parent=scene,cls=""){
+poly([[x,y+d,z],[x+w,y+d,z],[x+w,y+d,z+h],[x,y+d,z+h]],color[1],parent);
+poly([[x+w,y,z],[x+w,y+d,z],[x+w,y+d,z+h],[x+w,y,z+h]],color[2],parent);
+poly([[x,y,z+h],[x+w,y,z+h],[x+w,y+d,z+h],[x,y+d,z+h]],color[0],parent,cls);
+}
+
+function oval(x,y,z,rx,ry,fill,parent=scene,cls=""){
+const a=p(x,y,z);
+return el("ellipse",{cx:a[0],cy:a[1],rx,ry,fill,class:cls},parent);
+}
+
+function label(x,y,z,value,parent=scene){
+const a=p(x,y,z);
+el("rect",{x:a[0]-49,y:a[1]-13,width:98,height:22,rx:7,fill:"#142236",opacity:.95},parent);
+const t=el("text",{x:a[0],y:a[1]+2,"text-anchor":"middle",fill:"#ffffff","font-size":10,"font-weight":"bold"},parent);
+t.textContent=value;
+}
+
+const wood=["#dfc29c","#a88a66","#bc9b74"];
+const metal=["#687789","#435166","#536275"];
+
+poly([[0,0,-12],[11,0,-12],[11,11,-12],[0,11,-12]],"#655c50");
+poly([[0,0],[11,0],[11,11],[0,11]],"url(#floor)");
+
+for(let i=0;i<11;i++){
+for(let j=0;j<11;j++){
+poly([[i,j],[i+1,j],[i+1,j+1],[i,j+1]],(i+j)%2?"#d6c7b3":"#dfd0bc");
+}
+}
+
+// Arka duvarlar
+box(0,0,11,.12,65,0,["#dfe8ec","#a4b5bf","#c4d0d6"]);
+box(0,0,.12,11,65,0,["#dfe8ec","#b4c2c8","#c4d0d6"]);
+
+// Pencereler
+for(let i=1;i<10;i+=2){
+poly([[i,.14,18],[i+1.5,.14,18],[i+1.5,.14,55],[i,.14,55]],"#9ed4e8");
+}
+
+function plant(x,y){
+box(x,y,.45,.45,16,0,["#eee7dc","#bcb4a8","#d4ccc0"]);
+oval(x+.22,y+.22,29,13,19,"#247b51");
+oval(x+.08,y+.15,34,9,13,"#49a66b");
+oval(x+.35,y+.3,35,9,13,"#388e59");
+}
+
+function worker(s){
+const [name,job,color,x,y]=s;
+const g=el("g",{class:"worker",tabindex:0,role:"button","aria-label":name},scene);
+
+// Koltuk
+box(x+.65,y+.9,.65,.65,12,0,metal,g);
+box(x+.65,y+1.42,.65,.15,31,12,metal,g);
+
+// Çalışan gövdesi ve başı
+oval(x+.98,y+1.1,30,15,19,color,g);
+oval(x+.98,y+1.1,53,12,14,"#dca783",g,"head");
+oval(x+.98,y+1.1,62,12,7,"#44342c",g,"head");
+
+// Masa ayakları
+for(const dx of [.08,1.65]){
+for(const dy of [.08,.65]){
+box(x+dx,y+dy,.12,.12,30,0,metal,g);
+}}
+box(x,y,1.85,.85,5,30,wood,g,"deskTop");
+
+// Bilgisayar ve ekran
+box(x+.62,y+.12,.55,.34,3,35,metal,g);
+box(x+.65,y+.19,.48,.12,22,38,["#334155","#182334","#263548"],g);
+poly([[x+.67,y+.32,42],[x+1.11,y+.32,42],[x+1.11,y+.32,58],[x+.67,y+.32,58]],"#4396b7",g,"screen");
+
+// Klavye ve eller
+box(x+.55,y+.56,.72,.17,2,35,metal,g);
+oval(x+.61,y+.7,40,6,4,"#dca783",g,"typing");
+oval(x+1.19,y+.7,40,6,4,"#dca783",g,"typing");
+
+// Kahve kupası
+box(x+1.55,y+.32,.17,.17,7,35,["#f7f7f7","#c7d0d5","#dfe7eb"],g);
+
+label(x+.9,y+.7,83,name,g);
+
+function inspect(){
+const info=document.getElementById("info");
+info.replaceChildren();
+const title=document.createElement("strong");
+title.textContent=name;
+const detail=document.createElement("p");
+detail.textContent=job+" — Simülasyon modu. Gerçek AI bağlantısı henüz kurulmadı.";
+info.append(title,detail);
+}
+g.addEventListener("click",inspect);
+g.addEventListener("keydown",e=>{
+if(e.key==="Enter"||e.key===" "){
+e.preventDefault();inspect();
+}});
+}
+
+// Toplantı masası
+function meeting(){
+const x=9.1,y=4.5;
+box(x,y,1.3,2.5,5,29,wood);
+box(x+.45,y+.8,.4,.8,29,0,metal);
+for(let i=0;i<3;i++){
+box(x-.45,y+i*.85,.4,.55,15,0,metal);
+box(x+1.4,y+i*.85,.4,.55,15,0,metal);
+}
+label(x+.65,y+1.25,48,"Toplantı");
+}
+
+// Nesneleri derinlik sırasına göre çiz
+const objects=staff.map(s=>({
+depth:s[3]+s[4],draw:()=>worker(s)
+}));
+objects.push(
+{depth:1,draw:()=>plant(.5,.5)},
+{depth:10,draw:()=>plant(9.8,.5)},
+{depth:14,draw:meeting},
+{depth:19,draw:()=>plant(9.8,9.2)},
+{depth:10,draw:()=>plant(.5,9.5)}
+);
+objects.sort((a,b)=>a.depth-b.depth).forEach(o=>o.draw());
+
+let scale=100;
+function zoom(n){
+scale=Math.max(80,Math.min(200,scale+n));
+document.getElementById("office").style.width=scale+"%";
+}
+</script>
+</body>
+</html>
