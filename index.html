@@ -4,97 +4,460 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Alıcıdan AI Office</title>
+<meta name="theme-color" content="#101827">
+<title>ALICIDAN AI | Genel Merkez</title>
 <style>
+:root{
+--bg:#101827;--panel:#19263a;--panel2:#202f45;
+--line:#34445c;--text:#edf3fb;--muted:#91a3ba;
+--blue:#5794f5;--green:#4bd5a0;--orange:#f5b85d;
+}
 *{box-sizing:border-box}
-body{margin:0;background:#101827;color:#edf2fa;font-family:Arial,sans-serif}
-header{padding:24px;background:#19263a;border-bottom:1px solid #344258}
-header h1{margin:0;font-size:25px}
-header p{color:#9aabc2;margin-bottom:0}
-main{max-width:1200px;margin:auto;padding:22px}
-.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
-.card{background:#1b293e;border:1px solid #34445c;border-radius:14px;padding:18px}
-.card small{color:#9aabc2}
-.card h2{margin:10px 0}
-h2.section{font-size:19px;margin:30px 0 15px}
-.team{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
-.employee{background:#1b293e;border:1px solid #34445c;border-radius:14px;padding:18px}
-.avatar{font-size:30px}
-.employee h3{margin:12px 0 5px}
-.employee p{color:#a8b7ca;font-size:13px;min-height:32px}
-.status{color:#5ee0a0;font-size:12px}
-button{background:#3278e8;color:white;border:0;border-radius:8px;padding:11px 15px;cursor:pointer}
-button:hover{opacity:.85}
-.report{line-height:1.7;color:#bdc9d9}
-.approval{display:flex;justify-content:space-between;align-items:center;gap:12px}
-footer{text-align:center;color:#788ba4;padding:30px}
-@media(max-width:650px){
-.stats{grid-template-columns:1fr}
-.team{grid-template-columns:repeat(2,1fr)}
-.approval{align-items:flex-start;flex-direction:column}
+body{margin:0;background:var(--bg);color:var(--text);
+font-family:Inter,Arial,sans-serif}
+button,input,select,textarea{font:inherit}
+button{cursor:pointer}
+.app{display:flex;min-height:100vh}
+.sidebar{width:245px;background:#131f31;border-right:1px solid var(--line);
+padding:22px 15px;flex-shrink:0}
+.brand{padding:4px 10px 25px;border-bottom:1px solid var(--line)}
+.brand h2{margin:0;font-size:21px;letter-spacing:1px}
+.brand small{color:var(--muted);font-size:10px;letter-spacing:2px}
+.nav{margin-top:22px}
+.nav button{display:block;width:100%;text-align:left;background:none;
+border:0;color:#aab9cc;padding:13px 12px;border-radius:9px;margin:4px 0}
+.nav button.active,.nav button:hover{background:#263b58;color:white}
+.sidebar-bottom{margin-top:35px;padding:14px;background:var(--panel);
+border-radius:12px;font-size:12px;color:var(--muted)}
+.main{flex:1;min-width:0}
+.topbar{height:75px;border-bottom:1px solid var(--line);display:flex;
+align-items:center;justify-content:space-between;padding:0 28px}
+.topbar small{color:var(--muted)}
+.top-actions{display:flex;align-items:center;gap:12px}
+.avatar{width:38px;height:38px;border-radius:50%;display:grid;
+place-items:center;background:#294b73;font-size:19px}
+.content{padding:25px;max-width:1450px;margin:auto}
+.page{display:none}
+.page.active{display:block}
+h1{font-size:25px;margin:0 0 7px}
+.subtitle{color:var(--muted);font-size:13px;margin-bottom:24px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:13px}
+.card{background:var(--panel);border:1px solid var(--line);
+border-radius:13px;padding:17px}
+.stat-label{color:var(--muted);font-size:12px}
+.stat-number{font-size:27px;font-weight:700;margin-top:10px}
+.stat-foot{font-size:11px;color:var(--green);margin-top:6px}
+.section-head{display:flex;align-items:center;justify-content:space-between;
+gap:12px;margin:29px 0 15px}
+.section-head h2{font-size:17px;margin:0}
+.btn{border:0;border-radius:8px;padding:10px 14px;
+background:var(--blue);color:white;font-size:12px;font-weight:600}
+.btn.secondary{background:#2b3b52}
+.btn.green{background:#168b69}
+.btn.danger{background:#8b3c4a}
+.btn.small{padding:7px 10px}
+.office{background:#19283c;border:1px solid var(--line);
+border-radius:16px;padding:18px;overflow:hidden}
+.office-top{display:flex;justify-content:space-between;align-items:center;
+margin-bottom:18px}
+.office-top small{color:var(--muted)}
+.floor{background:#24344a;border:1px solid #41536b;border-radius:13px;
+padding:20px;position:relative}
+.floor-label{text-align:center;color:#8fa3bc;font-size:10px;
+letter-spacing:2px;margin-bottom:17px}
+.ceo-zone{max-width:330px;margin:0 auto 22px;text-align:center}
+.ceo-desk{background:#314968;border:1px solid #57759a;border-radius:12px;
+padding:14px}
+.ceo-desk .emoji{font-size:30px}
+.ceo-desk strong{display:block;margin:6px}
+.ceo-desk small{color:#c5d4e6}
+.team-floor{display:grid;grid-template-columns:repeat(3,1fr);gap:13px}
+.desk{background:#304158;border:1px solid #4a5d76;border-radius:12px;
+padding:15px 10px;text-align:center;min-width:0}
+.desk .emoji{font-size:30px}
+.desk strong{display:block;font-size:13px;margin:7px 0 4px}
+.desk small{color:#aebdd0;font-size:10px;display:block}
+.monitor{height:5px;width:40px;background:#5e91c9;border-radius:5px;
+margin:9px auto 0}
+.status{font-size:10px;color:var(--green);margin-top:8px}
+.status.idle{color:var(--orange)}
+.office-footer{display:flex;justify-content:center;gap:25px;
+color:var(--muted);font-size:11px;margin-top:17px;flex-wrap:wrap}
+.employee-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:13px}
+.employee-card{background:var(--panel);border:1px solid var(--line);
+border-radius:13px;padding:17px}
+.employee-top{display:flex;align-items:center;gap:12px}
+.employee-icon{font-size:30px;background:#263a54;padding:10px;
+border-radius:10px}
+.employee-card h3{font-size:14px;margin:0 0 5px}
+.employee-card p{font-size:11px;color:var(--muted);line-height:1.5}
+.employee-meta{display:flex;justify-content:space-between;
+align-items:center;margin-top:13px}
+.tag{font-size:10px;color:#a9c7ed;background:#263d5b;
+padding:5px 8px;border-radius:6px}
+.task-list{display:grid;gap:10px}
+.task{display:flex;justify-content:space-between;align-items:center;
+gap:12px;background:var(--panel);border:1px solid var(--line);
+padding:14px;border-radius:11px}
+.task-info strong{font-size:13px}
+.task-info small{display:block;color:var(--muted);font-size:11px;margin-top:6px}
+.task-actions{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.empty{padding:25px;text-align:center;color:var(--muted);
+background:var(--panel);border:1px solid var(--line);border-radius:12px}
+.report-box{background:var(--panel);border:1px solid var(--line);
+padding:18px;border-radius:12px;margin-bottom:12px}
+.report-box p{color:var(--muted);font-size:13px;line-height:1.6}
+.modal{display:none;position:fixed;inset:0;background:#050a12cf;
+z-index:10;align-items:center;justify-content:center;padding:15px}
+.modal.open{display:flex}
+.modal-box{width:100%;max-width:470px;background:#1b293e;
+border:1px solid var(--line);border-radius:15px;padding:22px}
+.modal-box h2{font-size:19px;margin-top:0}
+.field{margin:13px 0}
+.field label{display:block;font-size:12px;color:var(--muted);margin-bottom:7px}
+.field input,.field select,.field textarea{
+width:100%;padding:11px;border-radius:8px;border:1px solid var(--line);
+background:#111d2e;color:white;outline:none}
+.field textarea{min-height:85px;resize:vertical}
+.modal-buttons{display:flex;gap:9px;justify-content:flex-end;margin-top:18px}
+.approval-note{background:#273b51;padding:14px;border-radius:10px;
+font-size:12px;color:#c4d5e8;margin-top:15px}
+.timeline{border-left:2px solid #425a78;margin:12px 0 0 7px;padding-left:17px}
+.timeline div{margin-bottom:17px;font-size:12px}
+.timeline small{display:block;color:var(--muted);margin-top:5px}
+.toast{position:fixed;bottom:20px;right:20px;background:#1d765c;
+padding:13px 18px;border-radius:9px;display:none;z-index:20}
+footer{text-align:center;padding:25px;color:#6e819b;font-size:10px}
+@media(max-width:800px){
+.sidebar{width:65px;padding:15px 7px}
+.brand{padding:5px;text-align:center}
+.brand h2{font-size:0}.brand h2:first-letter{font-size:20px}
+.brand small,.nav .nav-text,.sidebar-bottom{display:none}
+.nav button{text-align:center;font-size:19px;padding:13px 4px}
+.topbar{padding:0 14px}
+.content{padding:17px}
+.stats{grid-template-columns:repeat(2,1fr)}
+.employee-grid{grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:480px){
+.team-floor{grid-template-columns:repeat(2,1fr)}
+.employee-grid{grid-template-columns:1fr}
+.task{align-items:flex-start;flex-direction:column}
+.topbar{height:65px}
 }
 </style>
 </head>
 <body>
-<header>
-<h1>🏢 ALICIDAN.COM</h1>
-<p>Yapay Zekâ Genel Merkezi · Açık Ofis</p>
-</header>
-<main>
-<div class="stats">
-<div class="card">
-<small>Çalışan sayısı</small>
-<h2>6 Agent</h2>
+<div class="app">
+<aside class="sidebar">
+<div class="brand">
+<h2>🏢 ALICIDAN</h2>
+<small>AI CORPORATE CENTER</small>
 </div>
-<div class="card">
-<small>Tamamlanan görev</small>
-<h2 id="tasks">0</h2>
+<nav class="nav">
+<button class="active" data-page="dashboard">🏠 <span class="nav-text">Genel Merkez</span></button>
+<button data-page="office">🏢 <span class="nav-text">Açık Ofis</span></button>
+<button data-page="employees">👥 <span class="nav-text">Çalışanlar</span></button>
+<button data-page="tasks">📋 <span class="nav-text">Görev Merkezi</span></button>
+<button data-page="reports">📊 <span class="nav-text">Raporlar</span></button>
+<button data-page="approvals">👑 <span class="nav-text">Patron Onayı</span></button>
+<button data-page="activity">🕒 <span class="nav-text">Aktivite Geçmişi</span></button>
+</nav>
+<div class="sidebar-bottom">
+<strong>YÖNETİM NOTU</strong>
+<p>Önemli işlemler patron onayına tabidir.</p>
 </div>
-<div class="card">
-<small>Onay bekleyen</small>
-<h2 id="pending">0</h2>
-</div>
-</div>
+</aside>
 
-<h2 class="section">👥 Açık Ofis Ekibi</h2>
-<div class="team" id="team"></div>
-
-<h2 class="section">📋 Günlük Rapor Merkezi</h2>
-<div class="card">
-<p class="report" id="report">
-Henüz rapor bulunmuyor. Çalışanların raporları burada toplanacak.
-</p>
-</div>
-
-<h2 class="section">👑 Patron Onay Masası</h2>
-<div class="card approval">
+<div class="main">
+<header class="topbar">
 <div>
-<strong>Onay bekleyen işlemler</strong>
-<p class="report">Önemli değişiklikler sen onaylamadan uygulanmayacak.</p>
+<strong>Genel Merkez</strong><br>
+<small>Alıcıdan.com · Yönetim paneli</small>
 </div>
-<button onclick="alert('Henüz onay bekleyen gerçek işlem yok.')">İşlemleri incele</button>
+<div class="top-actions">
+<span style="font-size:11px;color:#91a3ba">PATRON</span>
+<div class="avatar">👑</div>
 </div>
+</header>
+
+<main class="content">
+
+<section class="page active" id="dashboard">
+<h1>Hoş geldin, Patron 👑</h1>
+<div class="subtitle">Alıcıdan.com genel merkezine hoş geldin. Şirketin kontrolü sende.</div>
+<div class="stats">
+<div class="card"><div class="stat-label">Toplam çalışan</div><div class="stat-number">06</div><div class="stat-foot">6 departman</div></div>
+<div class="card"><div class="stat-label">Toplam görev</div><div class="stat-number" id="statTasks">0</div><div class="stat-foot">Kayıtlı görevler</div></div>
+<div class="card"><div class="stat-label">Tamamlanan görev</div><div class="stat-number" id="statDone">0</div><div class="stat-foot">Tamamlanma</div></div>
+<div class="card"><div class="stat-label">Onay bekleyen</div><div class="stat-number" id="statPending">0</div><div class="stat-foot">Patron kararı gerekli</div></div>
+</div>
+
+<div class="section-head">
+<h2>🏢 Açık Ofis Görünümü</h2>
+<button class="btn secondary small" onclick="showPage('office')">Ofisi görüntüle →</button>
+</div>
+<div class="office">
+<div class="office-top">
+<strong>ALICIDAN AI OFFICE</strong>
+<small>🟢 Sistem hazır · Demo modu</small>
+</div>
+<div class="floor">
+<div class="floor-label">YÖNETİM KATI</div>
+<div class="ceo-zone">
+<div class="ceo-desk">
+<div class="emoji">👨‍💼</div>
+<strong>GENEL MÜDÜR</strong>
+<small>AI Yönetici · Koordinasyon</small>
+</div>
+</div>
+<div class="floor-label">AÇIK ÇALIŞMA ALANI</div>
+<div class="team-floor" id="miniOffice"></div>
+</div>
+<div class="office-footer">
+<span>🖥️ Çalışma masaları</span>
+<span>👥 6 departman</span>
+<span>📋 Ortak görev merkezi</span>
+</div>
+</div>
+<div class="section-head">
+<h2>📌 Son aktiviteler</h2>
+<button class="btn secondary small" onclick="showPage('activity')">Tümünü gör</button>
+</div>
+<div class="card" id="recentActivity">Henüz aktivite bulunmuyor.</div>
+<div class="approval-note">💡 Bu sürüm görsel ofis ve manuel yönetim prototipidir. AI çalışanları henüz API'ye bağlı değildir.</div>
+</section>
+
+<section class="page" id="office">
+<h1>Açık Ofis</h1>
+<div class="subtitle">Bütün departmanlar aynı çalışma alanında.</div>
+<div class="office">
+<div class="office-top"><strong>🏢 ANA ÇALIŞMA ALANI</strong><small>6 çalışma masası</small></div>
+<div class="floor">
+<div class="floor-label">YÖNETİCİ MASASI</div>
+<div class="ceo-zone"><div class="ceo-desk">
+<div class="emoji">👑</div><strong>PATRON</strong><small>Son karar ve onay makamı</small>
+</div></div>
+<div class="floor-label">ORTAK AÇIK OFİS</div>
+<div class="team-floor" id="fullOffice"></div>
+</div>
+<div class="office-footer"><span>🖥️ Çalışma alanı</span><span>📋 Görev panosu</span><span>🤝 İş birliği alanı</span></div>
+</div>
+<div class="approval-note">Çalışanların şu anki durumları demo amaçlıdır. Gerçek çalışma durumları API entegrasyonundan sonra güncellenecektir.</div>
+</section>
+
+<section class="page" id="employees">
+<h1>Çalışan Yönetimi</h1>
+<div class="subtitle">Alıcıdan.com yapay zekâ organizasyon şeması.</div>
+<div class="employee-grid" id="employeeCards"></div>
+</section>
+
+<section class="page" id="tasks">
+<h1>Görev Merkezi</h1>
+<div class="subtitle">Çalışanlara iş ata, süreçleri takip et.</div>
+<button class="btn" onclick="openTaskModal()">+ Yeni görev oluştur</button>
+<div class="section-head"><h2>📋 Tüm görevler</h2></div>
+<div class="task-list" id="taskList"></div>
+</section>
+
+<section class="page" id="reports">
+<h1>Günlük Rapor Merkezi</h1>
+<div class="subtitle">Departman raporları ve yönetici notları.</div>
+<button class="btn" onclick="openReportModal()">+ Rapor ekle</button>
+<div class="section-head"><h2>📊 Rapor arşivi</h2></div>
+<div id="reportList"></div>
+</section>
+
+<section class="page" id="approvals">
+<h1>Patron Onay Masası 👑</h1>
+<div class="subtitle">Kararlar senin kontrolünden geçer.</div>
+<div class="approval-note">Önemli sistem değişiklikleri, harcamalar ve yayınlama işlemleri için onay mekanizması.</div>
+<div class="section-head"><h2>Bekleyen kararlar</h2></div>
+<div id="approvalList"></div>
+<div class="section-head"><h2>Karar geçmişi</h2></div>
+<div id="decisionHistory"></div>
+</section>
+
+<section class="page" id="activity">
+<h1>Aktivite Geçmişi</h1>
+<div class="subtitle">Merkezde gerçekleşen kayıtlı işlemler.</div>
+<div class="card"><div class="timeline" id="activityList"></div></div>
+</section>
 </main>
-<footer>ALICIDAN.COM · AI OFFICE · 2026</footer>
+<footer>ALICIDAN.COM · AI CORPORATE CENTER · 2026</footer>
+</div>
+</div>
+
+<div class="modal" id="taskModal">
+<div class="modal-box">
+<h2>Yeni görev oluştur</h2>
+<form id="taskForm">
+<div class="field"><label>Görev başlığı</label><input id="taskTitle" required placeholder="Örn. Rakip analizi yap"></div>
+<div class="field"><label>Departman</label><select id="taskEmployee"></select></div>
+<div class="field"><label>Öncelik</label><select id="taskPriority"><option>Normal</option><option>Yüksek</option><option>Acil</option></select></div>
+<div class="field"><label>Açıklama</label><textarea id="taskDescription" placeholder="Görev detayları..."></textarea></div>
+<div class="modal-buttons"><button type="button" class="btn secondary" onclick="closeModal('taskModal')">İptal</button><button class="btn">Görev oluştur</button></div>
+</form>
+</div>
+</div>
+
+<div class="modal" id="reportModal">
+<div class="modal-box">
+<h2>Yeni rapor ekle</h2>
+<form id="reportForm">
+<div class="field"><label>Rapor başlığı</label><input id="reportTitle" required></div>
+<div class="field"><label>Departman</label><select id="reportEmployee"></select></div>
+<div class="field"><label>Rapor içeriği</label><textarea id="reportText" required></textarea></div>
+<div class="modal-buttons"><button type="button" class="btn secondary" onclick="closeModal('reportModal')">İptal</button><button class="btn">Kaydet</button></div>
+</form>
+</div>
+</div>
+
+<div class="toast" id="toast"></div>
 
 <script>
-const employees=[
-["👨‍💻","Yazılım Uzmanı","Site ve uygulama geliştirme"],
-["🎨","Tasarım Uzmanı","Arayüz ve kullanıcı deneyimi"],
-["🔎","Pazar Araştırmacısı","Rakip ve piyasa analizi"],
-["🛡️","Güvenlik Uzmanı","Güvenlik ve risk kontrolü"],
-["🧪","Test Uzmanı","Hata bulma ve kalite kontrol"],
-["📈","Pazarlama Uzmanı","Reklam ve gelir stratejileri"]
+const staff=[
+{id:"software",name:"Yazılım Uzmanı",icon:"👨‍💻",job:"Yazılım ve teknik altyapı",skill:"Frontend · Backend · API"},
+{id:"design",name:"Tasarım Uzmanı",icon:"🎨",job:"Arayüz ve kullanıcı deneyimi",skill:"UI · UX · Görsel tasarım"},
+{id:"research",name:"Pazar Araştırmacısı",icon:"🔎",job:"Rakip ve piyasa analizi",skill:"Pazar · Veri · Strateji"},
+{id:"security",name:"Güvenlik Uzmanı",icon:"🛡️",job:"Güvenlik ve risk kontrolü",skill:"Güvenlik · Yetkilendirme"},
+{id:"testing",name:"Test Uzmanı",icon:"🧪",job:"Hata ve kalite kontrolü",skill:"Test · Kalite · Raporlama"},
+{id:"marketing",name:"Pazarlama Uzmanı",icon:"📈",job:"Reklam ve gelir stratejileri",skill:"SEO · Reklam · Büyüme"}
 ];
 
-document.getElementById("team").innerHTML=
-employees.map(e=>`
-<div class="employee">
-<div class="avatar">${e[0]}</div>
-<h3>${e[1]}</h3>
-<p>${e[2]}</p>
-<div class="status">● Göreve hazır</div>
-</div>`).join("");
+let tasks=JSON.parse(localStorage.getItem("officeTasks")||"[]");
+let reports=JSON.parse(localStorage.getItem("officeReports")||"[]");
+let approvals=JSON.parse(localStorage.getItem("officeApprovals")||"[]");
+let activity=JSON.parse(localStorage.getItem("officeActivity")||"[]");
+let decisions=JSON.parse(localStorage.getItem("officeDecisions")||"[]");
+
+function save(){
+localStorage.setItem("officeTasks",JSON.stringify(tasks));
+localStorage.setItem("officeReports",JSON.stringify(reports));
+localStorage.setItem("officeApprovals",JSON.stringify(approvals));
+localStorage.setItem("officeActivity",JSON.stringify(activity));
+localStorage.setItem("officeDecisions",JSON.stringify(decisions));
+render();
+}
+function log(message){
+activity.unshift({message,time:new Date().toLocaleString("tr-TR")});
+activity=activity.slice(0,100);
+}
+function notify(message){
+let t=document.getElementById("toast");
+t.textContent=message;t.style.display="block";
+setTimeout(()=>t.style.display="none",2500);
+}
+function showPage(id){
+document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
+document.getElementById(id).classList.add("active");
+document.querySelectorAll(".nav button").forEach(b=>b.classList.toggle("active",b.dataset.page===id));
+document.querySelector(".topbar strong").textContent=
+document.querySelector(`[data-page="${id}"]`).innerText.trim();
+render();
+}
+document.querySelectorAll(".nav button").forEach(b=>b.addEventListener("click",()=>showPage(b.dataset.page)));
+
+function deskHTML(s){
+return `<div class="desk"><div class="emoji">${s.icon}</div>
+<strong>${s.name}</strong><small>${s.job}</small>
+<div class="monitor"></div><div class="status">● Göreve hazır</div></div>`;
+}
+function render(){
+document.getElementById("miniOffice").innerHTML=staff.map(deskHTML).join("");
+document.getElementById("fullOffice").innerHTML=staff.map(deskHTML).join("");
+document.getElementById("employeeCards").innerHTML=staff.map(s=>`
+<div class="employee-card"><div class="employee-top">
+<div class="employee-icon">${s.icon}</div><div><h3>${s.name}</h3>
+<span class="tag">Departman</span></div></div>
+<p>${s.job}</p><div class="employee-meta"><small style="color:#91a3ba">${s.skill}</small>
+<span class="status">● Hazır</span></div></div>`).join("");
+
+document.getElementById("statTasks").textContent=tasks.length;
+document.getElementById("statDone").textContent=tasks.filter(t=>t.status==="done").length;
+document.getElementById("statPending").textContent=approvals.filter(a=>a.status==="pending").length;
+
+let list=document.getElementById("taskList");
+list.innerHTML=tasks.length?tasks.map(t=>`
+<div class="task"><div class="task-info"><strong>${escapeHTML(t.title)}</strong>
+<small>${staff.find(s=>s.id===t.employee)?.name||"Ekip"} · ${t.priority} öncelik · ${t.status==="done"?"Tamamlandı":"Bekliyor"}</small>
+<small>${escapeHTML(t.description||"Açıklama yok")}</small></div>
+<div class="task-actions">${t.status!=="done"?`<button class="btn green small" onclick="completeTask('${t.id}')">Tamamla</button>`:""}
+<button class="btn danger small" onclick="deleteTask('${t.id}')">Sil</button></div></div>`).join(""):'<div class="empty">Henüz görev yok. İlk görevini oluşturabilirsin.</div>';
+
+document.getElementById("reportList").innerHTML=reports.length?reports.map(r=>`
+<div class="report-box"><strong>${escapeHTML(r.title)}</strong>
+<small style="display:block;color:#91a3ba;margin-top:6px">${staff.find(s=>s.id===r.employee)?.name||"Genel"} · ${r.date}</small>
+<p>${escapeHTML(r.text)}</p></div>`).join(""):'<div class="empty">Henüz rapor eklenmedi.</div>';
+
+document.getElementById("approvalList").innerHTML=approvals.filter(a=>a.status==="pending").length?
+approvals.filter(a=>a.status==="pending").map(a=>`
+<div class="task"><div class="task-info"><strong>${escapeHTML(a.title)}</strong>
+<small>${escapeHTML(a.detail)}</small></div><div class="task-actions">
+<button class="btn green small" onclick="decide('${a.id}','approved')">Onayla</button>
+<button class="btn danger small" onclick="decide('${a.id}','rejected')">Reddet</button>
+</div></div>`).join(""):'<div class="empty">Bekleyen karar bulunmuyor.</div>';
+
+document.getElementById("decisionHistory").innerHTML=decisions.length?
+decisions.map(d=>`<div class="report-box">${escapeHTML(d.title)} — <strong>${d.status==="approved"?"Onaylandı":"Reddedildi"}</strong></div>`).join(""):'<div class="empty">Henüz karar verilmedi.</div>';
+
+document.getElementById("activityList").innerHTML=activity.length?
+activity.map(a=>`<div>• ${escapeHTML(a.message)}<small>${a.time}</small></div>`).join(""):'Henüz aktivite yok.';
+
+document.getElementById("recentActivity").innerHTML=activity.length?
+activity.slice(0,3).map(a=>`<p style="font-size:12px;color:#bdc9d9">• ${escapeHTML(a.message)} <small style="color:#8193aa">${a.time}</small></p>`).join(""):'Henüz aktivite bulunmuyor.';
+}
+function escapeHTML(s){
+return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+}
+function openTaskModal(){document.getElementById("taskModal").classList.add("open")}
+function openReportModal(){document.getElementById("reportModal").classList.add("open")}
+function closeModal(id){document.getElementById(id).classList.remove("open")}
+
+function fillSelect(id){
+document.getElementById(id).innerHTML=staff.map(s=>`<option value="${s.id}">${s.name}</option>`).join("");
+}
+fillSelect("taskEmployee");fillSelect("reportEmployee");
+
+document.getElementById("taskForm").addEventListener("submit",e=>{
+e.preventDefault();
+tasks.unshift({
+id:crypto.randomUUID(),title:document.getElementById("taskTitle").value,
+employee:document.getElementById("taskEmployee").value,
+priority:document.getElementById("taskPriority").value,
+description:document.getElementById("taskDescription").value,status:"pending"
+});
+log("Yeni görev oluşturuldu.");
+save();e.target.reset();closeModal("taskModal");notify("Görev oluşturuldu.");
+});
+document.getElementById("reportForm").addEventListener("submit",e=>{
+e.preventDefault();
+reports.unshift({
+title:document.getElementById("reportTitle").value,
+employee:document.getElementById("reportEmployee").value,
+text:document.getElementById("reportText").value,
+date:new Date().toLocaleString("tr-TR")
+});
+log("Yeni rapor eklendi.");save();e.target.reset();
+closeModal("reportModal");notify("Rapor kaydedildi.");
+});
+function completeTask(id){
+let t=tasks.find(t=>t.id===id);if(!t)return;
+t.status="done";log(t.title+" tamamlandı olarak işaretlendi.");
+save();notify("Görev tamamlandı.");
+}
+function deleteTask(id){
+tasks=tasks.filter(t=>t.id!==id);
+log("Bir görev silindi.");save();notify("Görev silindi.");
+}
+function decide(id,status){
+let a=approvals.find(a=>a.id===id);if(!a)return;
+a.status=status;
+decisions.unshift({title:a.title,status});
+log(a.title+" kararı: "+(status==="approved"?"Onaylandı":"Reddedildi"));
+save();notify("Karar kaydedildi.");
+}
+render();
 </script>
 </body>
 </html>
