@@ -1,0 +1,100 @@
+
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Alıcıdan AI Office</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#101827;color:#edf2fa;font-family:Arial,sans-serif}
+header{padding:24px;background:#19263a;border-bottom:1px solid #344258}
+header h1{margin:0;font-size:25px}
+header p{color:#9aabc2;margin-bottom:0}
+main{max-width:1200px;margin:auto;padding:22px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.card{background:#1b293e;border:1px solid #34445c;border-radius:14px;padding:18px}
+.card small{color:#9aabc2}
+.card h2{margin:10px 0}
+h2.section{font-size:19px;margin:30px 0 15px}
+.team{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.employee{background:#1b293e;border:1px solid #34445c;border-radius:14px;padding:18px}
+.avatar{font-size:30px}
+.employee h3{margin:12px 0 5px}
+.employee p{color:#a8b7ca;font-size:13px;min-height:32px}
+.status{color:#5ee0a0;font-size:12px}
+button{background:#3278e8;color:white;border:0;border-radius:8px;padding:11px 15px;cursor:pointer}
+button:hover{opacity:.85}
+.report{line-height:1.7;color:#bdc9d9}
+.approval{display:flex;justify-content:space-between;align-items:center;gap:12px}
+footer{text-align:center;color:#788ba4;padding:30px}
+@media(max-width:650px){
+.stats{grid-template-columns:1fr}
+.team{grid-template-columns:repeat(2,1fr)}
+.approval{align-items:flex-start;flex-direction:column}
+}
+</style>
+</head>
+<body>
+<header>
+<h1>🏢 ALICIDAN.COM</h1>
+<p>Yapay Zekâ Genel Merkezi · Açık Ofis</p>
+</header>
+<main>
+<div class="stats">
+<div class="card">
+<small>Çalışan sayısı</small>
+<h2>6 Agent</h2>
+</div>
+<div class="card">
+<small>Tamamlanan görev</small>
+<h2 id="tasks">0</h2>
+</div>
+<div class="card">
+<small>Onay bekleyen</small>
+<h2 id="pending">0</h2>
+</div>
+</div>
+
+<h2 class="section">👥 Açık Ofis Ekibi</h2>
+<div class="team" id="team"></div>
+
+<h2 class="section">📋 Günlük Rapor Merkezi</h2>
+<div class="card">
+<p class="report" id="report">
+Henüz rapor bulunmuyor. Çalışanların raporları burada toplanacak.
+</p>
+</div>
+
+<h2 class="section">👑 Patron Onay Masası</h2>
+<div class="card approval">
+<div>
+<strong>Onay bekleyen işlemler</strong>
+<p class="report">Önemli değişiklikler sen onaylamadan uygulanmayacak.</p>
+</div>
+<button onclick="alert('Henüz onay bekleyen gerçek işlem yok.')">İşlemleri incele</button>
+</div>
+</main>
+<footer>ALICIDAN.COM · AI OFFICE · 2026</footer>
+
+<script>
+const employees=[
+["👨‍💻","Yazılım Uzmanı","Site ve uygulama geliştirme"],
+["🎨","Tasarım Uzmanı","Arayüz ve kullanıcı deneyimi"],
+["🔎","Pazar Araştırmacısı","Rakip ve piyasa analizi"],
+["🛡️","Güvenlik Uzmanı","Güvenlik ve risk kontrolü"],
+["🧪","Test Uzmanı","Hata bulma ve kalite kontrol"],
+["📈","Pazarlama Uzmanı","Reklam ve gelir stratejileri"]
+];
+
+document.getElementById("team").innerHTML=
+employees.map(e=>`
+<div class="employee">
+<div class="avatar">${e[0]}</div>
+<h3>${e[1]}</h3>
+<p>${e[2]}</p>
+<div class="status">● Göreve hazır</div>
+</div>`).join("");
+</script>
+</body>
+</html>
