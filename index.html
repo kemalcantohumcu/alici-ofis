@@ -3,691 +3,282 @@
 <html lang="tr">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Alıcıdan AI | Genel Merkez</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Alıcıdan Virtual Office 3D</title>
 <style>
-:root{
---bg:#101827;
---panel:#19263a;
---line:#34445c;
---text:#edf3fb;
---muted:#91a3ba;
---blue:#5794f5;
---green:#4bd5a0;
-}
 *{box-sizing:border-box}
-body{
-margin:0;
-background:var(--bg);
-color:var(--text);
-font-family:Arial,sans-serif;
-}
-button,input,select,textarea{font:inherit}
-button{cursor:pointer}
-.app{display:flex;min-height:100vh}
-.sidebar{
-width:230px;
-background:#131f31;
-border-right:1px solid var(--line);
-padding:20px 12px;
-flex-shrink:0;
-}
-.brand{padding:12px 8px 25px}
-.brand h2{margin:0;font-size:21px}
-.brand small{color:var(--muted);font-size:10px;letter-spacing:2px}
-.nav button{
-display:block;
-width:100%;
-text-align:left;
-background:transparent;
-border:0;
-color:#aab9cc;
-padding:15px 12px;
-border-radius:9px;
-margin:5px 0;
-}
-.nav button.active,.nav button:hover{
-background:#263b58;color:white
-}
-.main{flex:1;min-width:0}
-.topbar{
-display:flex;
-align-items:center;
-justify-content:space-between;
-padding:20px 25px;
-border-bottom:1px solid var(--line);
-}
-.topbar small{color:var(--muted)}
-.content{padding:24px;max-width:1600px;margin:auto}
-.page{display:none}
-.page.active{display:block}
-h1{font-size:25px;margin:0 0 8px}
-h2{font-size:18px}
-.subtitle{color:var(--muted);font-size:13px;margin-bottom:20px}
-.stats{
-display:grid;
-grid-template-columns:repeat(4,1fr);
-gap:12px;
-margin:20px 0;
-}
-.card{
-background:var(--panel);
-border:1px solid var(--line);
-border-radius:13px;
-padding:17px;
-}
-.card small{color:var(--muted)}
-.number{font-size:28px;font-weight:bold;margin-top:10px}
-.btn{
-border:0;
-border-radius:8px;
-padding:11px 15px;
-background:#3278e8;
-color:white;
-font-size:13px;
-}
-.green{background:#168b69}
-.red{background:#993d4b}
-.secondary{background:#30445f}
-.office{
-border:1px solid var(--line);
-border-radius:15px;
-overflow:hidden;
-background:#101827;
-}
-.office-head{
-display:flex;
-align-items:center;
-justify-content:space-between;
-padding:15px;
-gap:10px;
-background:var(--panel);
-}
-.office-head small{color:var(--green)}
-iframe{
-display:block;
-width:100%;
-height:720px;
-border:0;
-}
-.grid{
-display:grid;
-grid-template-columns:repeat(3,1fr);
-gap:12px;
-}
-.employee-icon{font-size:36px}
-.employee-card h3{font-size:16px}
-.employee-card p{font-size:13px;color:var(--muted)}
-.status{color:var(--green);font-size:12px}
-.task{
-display:flex;
-justify-content:space-between;
-align-items:center;
-gap:12px;
-background:var(--panel);
-border:1px solid var(--line);
-border-radius:10px;
-padding:15px;
-margin-bottom:10px;
-}
-.task small{
-display:block;
-color:var(--muted);
-margin-top:7px;
-}
-.actions{display:flex;gap:7px;flex-wrap:wrap}
-.empty{
-padding:25px;
-text-align:center;
-color:var(--muted);
-background:var(--panel);
-border-radius:10px;
-}
-.report{
-background:var(--panel);
-border:1px solid var(--line);
-border-radius:12px;
-padding:17px;
-margin-bottom:12px;
-}
-.report p{color:#b8c6d9;white-space:pre-wrap}
-.note{
-background:#24364d;
-padding:15px;
-border-radius:10px;
-font-size:12px;
-color:#b6c8dd;
-margin:15px 0;
-}
-.modal{
-display:none;
-position:fixed;
-inset:0;
-background:#050a12dd;
-z-index:100;
-padding:15px;
-align-items:center;
-justify-content:center;
-}
-.modal.open{display:flex}
-.modal-box{
-width:100%;
-max-width:470px;
-max-height:90vh;
-overflow:auto;
-background:#1b293e;
-border:1px solid var(--line);
-border-radius:15px;
-padding:22px;
-}
-.field{margin:14px 0}
-.field label{
-display:block;
-font-size:12px;
-color:var(--muted);
-margin-bottom:7px;
-}
-input,select,textarea{
-width:100%;
-padding:11px;
-background:#111d2e;
-color:white;
-border:1px solid var(--line);
-border-radius:8px;
-}
-textarea{min-height:90px;resize:vertical}
-footer{
-text-align:center;
-padding:25px;
-font-size:11px;
-color:var(--muted);
-}
-@media(max-width:800px){
-.sidebar{width:60px;padding:10px 5px}
-.brand h2{font-size:0}
-.brand h2:first-letter{font-size:24px}
-.brand small,.nav-text{display:none}
-.nav button{text-align:center;font-size:20px;padding:12px 3px}
-.content{padding:12px}
-.topbar{padding:15px}
-.stats,.grid{grid-template-columns:repeat(2,1fr)}
-iframe{height:650px}
-}
-@media(max-width:480px){
-.grid{grid-template-columns:1fr}
-.task{align-items:flex-start;flex-direction:column}
-.office-head{flex-wrap:wrap}
-}
+body{margin:0;background:#101827;color:#fff;font-family:Arial,sans-serif}
+header{display:flex;justify-content:space-between;align-items:center;padding:14px;gap:8px}
+small{color:#a1b1c6}
+button{background:#263b55;color:white;border:1px solid #425773;border-radius:8px;padding:9px 14px;cursor:pointer}
+.stage{overflow:auto;background:radial-gradient(ellipse,#35465c,#101827)}
+svg{display:block;width:100%;transition:width .3s}
+.worker{cursor:pointer;outline:none}
+.worker:hover .deskTop{fill:#f4d6a7}
+.typing{animation:type .35s infinite alternate;transform-box:fill-box;transform-origin:center}
+.head{animation:bob 3s infinite alternate;transform-box:fill-box;transform-origin:center}
+.screen{animation:glow 4s infinite alternate}
+@keyframes type{to{transform:translate(2px,-2px)}}
+@keyframes bob{to{transform:rotate(3deg)}}
+@keyframes glow{to{fill:#79c9eb}}
+#info{padding:14px;background:#19263a;border-radius:10px;margin:10px;font-size:13px;line-height:1.6}
 </style>
 </head>
 <body>
-
-<div class="app">
-
-<aside class="sidebar">
-<div class="brand">
-<h2>🏢 ALICIDAN</h2>
-<small>AI CORPORATE CENTER</small>
-</div>
-
-<nav class="nav">
-<button class="active" data-page="dashboard">🏠 <span class="nav-text">Genel Merkez</span></button>
-<button data-page="office">🏢 <span class="nav-text">Açık Ofis</span></button>
-<button data-page="employees">👥 <span class="nav-text">Çalışanlar</span></button>
-<button data-page="tasks">📋 <span class="nav-text">Görev Merkezi</span></button>
-<button data-page="reports">📊 <span class="nav-text">Raporlar</span></button>
-<button data-page="approvals">👑 <span class="nav-text">Patron Onayı</span></button>
-<button data-page="activity">🕒 <span class="nav-text">Aktivite Geçmişi</span></button>
-</nav>
-</aside>
-
-<div class="main">
-
-<header class="topbar">
+<header>
+<div><strong>ALICIDAN • VIRTUAL OFFICE</strong><br>
+<small>Canlı ofis simülasyonu</small></div>
 <div>
-<strong id="pageTitle">Genel Merkez</strong><br>
-<small>Alıcıdan.com</small>
+<button onclick="zoom(-10)">−</button>
+<button onclick="zoom(10)">+</button>
 </div>
-<div>👑 PATRON</div>
 </header>
 
-<main class="content">
-
-<section class="page active" id="dashboard">
-
-<h1>Hoş geldin, Patron 👑</h1>
-<div class="subtitle">Alıcıdan.com Yapay Zekâ Genel Merkezi</div>
-
-<div class="office">
-<div class="office-head">
-<strong>🏢 SANAL AÇIK OFİS</strong>
-<small>● Simülasyon modu</small>
-<button class="btn secondary" onclick="openOffice()">Tam ekran ↗</button>
+<div class="stage">
+<svg id="office" viewBox="0 0 1000 690">
+<defs>
+<filter id="shadow">
+<feDropShadow dx="2" dy="4" stdDeviation="3" flood-opacity=".2"/>
+</filter>
+</defs>
+<g id="scene"></g>
+</svg>
 </div>
-
-<iframe src="./simulation.html" title="Sanal açık ofis"></iframe>
-
-</div>
-
-<div class="stats">
-<div class="card">
-<small>AI çalışanları</small>
-<div class="number">6</div>
-</div>
-<div class="card">
-<small>Toplam görev</small>
-<div class="number" id="statTasks">0</div>
-</div>
-<div class="card">
-<small>Tamamlanan</small>
-<div class="number" id="statDone">0</div>
-</div>
-<div class="card">
-<small>Onay bekleyen</small>
-<div class="number" id="statPending">0</div>
-</div>
-</div>
-
-<h2>Son aktiviteler</h2>
-<div id="recentActivity"></div>
-
-<div class="note">
-API bağlantısı henüz kurulmadı.
-Ofisteki hareketler simülasyondur.
-</div>
-</section>
-
-<section class="page" id="office">
-<h1>Açık Ofis</h1>
-<div class="subtitle">Tüm departmanların ortak çalışma alanı.</div>
-<div class="office">
-<div class="office-head">
-<strong>ALICIDAN VIRTUAL OFFICE</strong>
-<button class="btn secondary" onclick="openOffice()">Tam ekran</button>
-</div>
-<iframe data-src="./simulation.html" title="Tam ofis görünümü"></iframe>
-</div>
-</section>
-
-<section class="page" id="employees">
-<h1>Çalışanlar</h1>
-<div class="subtitle">Yapay zekâ departmanlarımız.</div>
-<div class="grid" id="employeeCards"></div>
-</section>
-
-<section class="page" id="tasks">
-<h1>Görev Merkezi</h1>
-<div class="subtitle">Görev oluştur ve çalışanlara ata.</div>
-<button class="btn" onclick="openModal('taskModal')">+ Yeni görev</button>
-<h2>Tüm görevler</h2>
-<div id="taskList"></div>
-</section>
-
-<section class="page" id="reports">
-<h1>Rapor Merkezi</h1>
-<div class="subtitle">Departman raporları ve yönetici notları.</div>
-<button class="btn" onclick="openModal('reportModal')">+ Rapor ekle</button>
-<h2>Rapor arşivi</h2>
-<div id="reportList"></div>
-</section>
-
-<section class="page" id="approvals">
-<h1>Patron Onay Masası 👑</h1>
-<div class="subtitle">Son karar her zaman sende.</div>
-<button class="btn" onclick="openModal('approvalModal')">+ Onay talebi</button>
-<h2>Bekleyen kararlar</h2>
-<div id="approvalList"></div>
-<h2>Karar geçmişi</h2>
-<div id="decisionHistory"></div>
-</section>
-
-<section class="page" id="activity">
-<h1>Aktivite Geçmişi</h1>
-<div class="subtitle">Ofisteki kayıtlı işlemler.</div>
-<div id="activityList"></div>
-</section>
-
-</main>
-<footer>ALICIDAN.COM · AI CORPORATE CENTER</footer>
-</div>
-</div>
-
-<div class="modal" id="taskModal">
-<div class="modal-box">
-<h2>Yeni görev oluştur</h2>
-<form id="taskForm">
-<div class="field">
-<label>Görev başlığı</label>
-<input id="taskTitle" required>
-</div>
-<div class="field">
-<label>Çalışan</label>
-<select id="taskEmployee"></select>
-</div>
-<div class="field">
-<label>Öncelik</label>
-<select id="taskPriority">
-<option>Normal</option>
-<option>Yüksek</option>
-<option>Acil</option>
-</select>
-</div>
-<div class="field">
-<label>Açıklama</label>
-<textarea id="taskDescription"></textarea>
-</div>
-<div class="actions">
-<button type="button" class="btn secondary" onclick="closeModal('taskModal')">İptal</button>
-<button class="btn">Görev oluştur</button>
-</div>
-</form>
-</div>
-</div>
-
-<div class="modal" id="reportModal">
-<div class="modal-box">
-<h2>Yeni rapor</h2>
-<form id="reportForm">
-<div class="field">
-<label>Rapor başlığı</label>
-<input id="reportTitle" required>
-</div>
-<div class="field">
-<label>Departman</label>
-<select id="reportEmployee"></select>
-</div>
-<div class="field">
-<label>Rapor içeriği</label>
-<textarea id="reportText" required></textarea>
-</div>
-<div class="actions">
-<button type="button" class="btn secondary" onclick="closeModal('reportModal')">İptal</button>
-<button class="btn">Kaydet</button>
-</div>
-</form>
-</div>
-</div>
-
-<div class="modal" id="approvalModal">
-<div class="modal-box">
-<h2>Yeni onay talebi</h2>
-<form id="approvalForm">
-<div class="field">
-<label>Karar başlığı</label>
-<input id="approvalTitle" required>
-</div>
-<div class="field">
-<label>Karar detayları</label>
-<textarea id="approvalDetail" required></textarea>
-</div>
-<div class="actions">
-<button type="button" class="btn secondary" onclick="closeModal('approvalModal')">İptal</button>
-<button class="btn">Onaya gönder</button>
-</div>
-</form>
-</div>
-</div>
+<div id="info">Bir çalışana tıklayarak departmanını inceleyebilirsin. API bağlantısı henüz kurulmadı.</div>
 
 <script>
-const $=id=>document.getElementById(id);
-
 const staff=[
-{id:"software",name:"Yazılım Uzmanı",icon:"👨‍💻",job:"Web ve mobil uygulama geliştirme"},
-{id:"design",name:"Tasarım Uzmanı",icon:"🎨",job:"Arayüz ve kullanıcı deneyimi"},
-{id:"research",name:"Pazar Araştırmacısı",icon:"🔎",job:"Pazar ve rakip analizi"},
-{id:"security",name:"Güvenlik Uzmanı",icon:"🛡️",job:"Güvenlik ve risk yönetimi"},
-{id:"testing",name:"Test Uzmanı",icon:"🧪",job:"Test ve kalite kontrol"},
-{id:"marketing",name:"Pazarlama Uzmanı",icon:"📈",job:"Reklam ve gelir stratejileri"}
+{name:"Genel Müdür",job:"Ekip koordinasyonu",x:1,y:1,gender:"m",skin:"#d9a17c",hair:"#392c27",shirt:"#273c58",style:"suit"},
+{name:"Patron",job:"Son karar ve onay",x:7,y:1,gender:"m",skin:"#e2b18d",hair:"#292321",shirt:"#30343b",style:"suit"},
+{name:"Yazılım",job:"Web ve uygulama geliştirme",x:1,y:4,gender:"m",skin:"#dcb394",hair:"#453229",shirt:"#3979b9",style:"glasses"},
+{name:"Tasarım",job:"Arayüz ve kullanıcı deneyimi",x:4,y:4,gender:"f",skin:"#edbd9d",hair:"#412c25",shirt:"#9365ba",style:"long"},
+{name:"Araştırma",job:"Pazar ve rakip analizi",x:7,y:4,gender:"f",skin:"#dca780",hair:"#a37742",shirt:"#278d99",style:"long"},
+{name:"Güvenlik",job:"Güvenlik ve risk kontrolü",x:1,y:7,gender:"m",skin:"#b98160",hair:"#292522",shirt:"#a34c4c",style:"beard"},
+{name:"Test",job:"Test ve kalite kontrolü",x:4,y:7,gender:"f",skin:"#efc4a5",hair:"#8a4930",shirt:"#c58b43",style:"short"},
+{name:"Pazarlama",job:"Reklam ve gelir stratejileri",x:7,y:7,gender:"f",skin:"#d6a07e",hair:"#292124",shirt:"#348b70",style:"long"}
 ];
 
-function load(key){
-try{
-const data=JSON.parse(localStorage.getItem(key)||"[]");
-return Array.isArray(data)?data:[];
-}catch(e){return []}
+const scene=document.getElementById("scene");
+const ns="http://www.w3.org/2000/svg";
+
+function p(x,y,z=0){
+return [500+(x-y)*41,105+(x+y)*23-z];
 }
 
-let tasks=load("officeTasks");
-let reports=load("officeReports");
-let approvals=load("officeApprovals");
-let activity=load("officeActivity");
-let decisions=load("officeDecisions");
-
-function save(){
-try{
-localStorage.setItem("officeTasks",JSON.stringify(tasks));
-localStorage.setItem("officeReports",JSON.stringify(reports));
-localStorage.setItem("officeApprovals",JSON.stringify(approvals));
-localStorage.setItem("officeActivity",JSON.stringify(activity));
-localStorage.setItem("officeDecisions",JSON.stringify(decisions));
-}catch(e){
-alert("Veriler tarayıcıya kaydedilemedi.");
-}
-render();
+function el(tag,attrs,parent=scene){
+const e=document.createElementNS(ns,tag);
+Object.entries(attrs).forEach(([k,v])=>e.setAttribute(k,v));
+parent.appendChild(e);
+return e;
 }
 
-function uid(){
-return Date.now().toString(36)+Math.random().toString(36).slice(2);
+function poly(points,fill,parent=scene,cls=""){
+return el("polygon",{
+points:points.map(a=>p(...a).join(",")).join(" "),
+fill,stroke:"#00000012",class:cls
+},parent);
 }
 
-function date(){
-return new Date().toLocaleString("tr-TR");
+function box(x,y,w,d,h,z,c,parent=scene,cls=""){
+poly([[x,y+d,z],[x+w,y+d,z],[x+w,y+d,z+h],[x,y+d,z+h]],c[1],parent);
+poly([[x+w,y,z],[x+w,y+d,z],[x+w,y+d,z+h],[x+w,y,z+h]],c[2],parent);
+poly([[x,y,z+h],[x+w,y,z+h],[x+w,y+d,z+h],[x,y+d,z+h]],c[0],parent,cls);
 }
 
-function esc(value){
-return String(value??"").replace(/[&<>"']/g,c=>({
-"&":"&amp;",
-"<":"&lt;",
-">":"&gt;",
-'"':"&quot;",
-"'":"&#39;"
-}[c]));
+function ellipse(x,y,rx,ry,fill,parent){
+return el("ellipse",{cx:x,cy:y,rx,ry,fill},parent);
 }
 
-function log(message){
-activity.unshift({message,time:date()});
-activity=activity.slice(0,100);
+function line(x1,y1,x2,y2,color,width,parent){
+return el("line",{x1,y1,x2,y2,stroke:color,"stroke-width":width,"stroke-linecap":"round"},parent);
 }
 
-function employeeName(id){
-return staff.find(s=>s.id===id)?.name||"Genel";
+function path(d,fill,parent){
+return el("path",{d,fill},parent);
 }
 
-function showPage(id){
-document.querySelectorAll(".page").forEach(p=>{
-p.classList.toggle("active",p.id===id);
-});
-document.querySelectorAll(".nav button").forEach(b=>{
-b.classList.toggle("active",b.dataset.page===id);
-});
-$("pageTitle").textContent=
-document.querySelector('[data-page="'+id+'"]').textContent.trim();
+const wood=["#dfc29c","#9d805f","#b89972"];
+const metal=["#687789","#435166","#536275"];
 
-if(id==="office"){
-const frame=document.querySelector("#office iframe");
-if(!frame.getAttribute("src"))frame.src=frame.dataset.src;
-}
-window.scrollTo(0,0);
-render();
-}
+poly([[0,0,-12],[11,0,-12],[11,11,-12],[0,11,-12]],"#655c50");
 
-document.querySelectorAll(".nav button").forEach(b=>{
-b.addEventListener("click",()=>showPage(b.dataset.page));
-});
+for(let i=0;i<11;i++){
+for(let j=0;j<11;j++){
+poly([[i,j],[i+1,j],[i+1,j+1],[i,j+1]],(i+j)%2?"#d6c7b3":"#dfd0bc");
+}}
 
-function openOffice(){
-window.open("./simulation.html","_blank","noopener");
+box(0,0,11,.12,65,0,["#e1e9ed","#a4b5bf","#c4d0d6"]);
+box(0,0,.12,11,65,0,["#e1e9ed","#b4c2c8","#c4d0d6"]);
+
+for(let i=1;i<10;i+=2){
+poly([[i,.14,18],[i+1.5,.14,18],[i+1.5,.14,55],[i,.14,55]],"#9ed4e8");
 }
 
-function openModal(id){
-$(id).classList.add("open");
+function plant(x,y){
+box(x,y,.45,.45,16,0,["#eee7dc","#bcb4a8","#d4ccc0"]);
+const a=p(x+.22,y+.22,30);
+ellipse(a[0],a[1],12,19,"#247b51",scene);
+ellipse(a[0]-7,a[1]-4,9,13,"#49a66b",scene);
+ellipse(a[0]+7,a[1]-6,9,13,"#388e59",scene);
 }
 
-function closeModal(id){
-$(id).classList.remove("open");
+function label(x,y,z,value,parent){
+const a=p(x,y,z);
+el("rect",{x:a[0]-49,y:a[1]-12,width:98,height:22,rx:7,fill:"#142236"},parent);
+const t=el("text",{x:a[0],y:a[1]+2,"text-anchor":"middle",fill:"white","font-size":10,"font-weight":"bold"},parent);
+t.textContent=value;
 }
 
-function empty(text){
-return '<div class="empty">'+esc(text)+'</div>';
+function person(s,g){
+const a=p(s.x+.95,s.y+1.15,38);
+const b=el("g",{transform:`translate(${a[0]} ${a[1]})`},g);
+
+// Bacaklar ve ayakkabılar
+line(-8,15,-14,32,"#303b4b",9,b);
+line(8,15,13,32,"#303b4b",9,b);
+ellipse(-16,34,8,4,"#24272b",b);
+ellipse(15,34,8,4,"#24272b",b);
+
+// Saçların arka bölümü
+if(s.style==="long"){
+path("M-15 -44 Q-22 -28 -17 5 L17 5 Q21 -25 13 -44Z",s.hair,b);
 }
 
-["taskEmployee","reportEmployee"].forEach(id=>{
-$(id).innerHTML=staff.map(s=>
-`<option value="${s.id}">${s.name}</option>`
-).join("");
-});
+// Gövde ve kıyafet
+path("M-17 -13 Q-13 -21 0 -21 Q13 -21 17 -13 L13 19 L-13 19Z",s.shirt,b);
+path("M-14 -10 L-9 17 L-13 19 L-17 -13Z","#00000020",b);
 
-function render(){
+// Boyun
+el("rect",{x:-5,y:-27,width:10,height:12,rx:3,fill:s.skin},b);
 
-$("statTasks").textContent=tasks.length;
-$("statDone").textContent=tasks.filter(t=>t.status==="done").length;
-$("statPending").textContent=approvals.filter(a=>a.status==="pending").length;
-
-$("employeeCards").innerHTML=staff.map(s=>`
-<div class="card employee-card">
-<div class="employee-icon">${s.icon}</div>
-<h3>${s.name}</h3>
-<p>${s.job}</p>
-<p class="status">API bağlantısı bekleniyor</p>
-<p>${tasks.filter(t=>t.employee===s.id&&t.status!=="done").length} açık görev</p>
-<button class="btn" onclick="assign('${s.id}')">Görev ata</button>
-</div>`).join("");
-
-$("taskList").innerHTML=tasks.length?tasks.map(t=>`
-<div class="task">
-<div>
-<strong>${esc(t.title)}</strong>
-<small>${esc(employeeName(t.employee))} · ${esc(t.priority)}</small>
-<small>${esc(t.description)}</small>
-<small>${t.status==="done"?"Tamamlandı":"Bekliyor"}</small>
-</div>
-<div class="actions">
-${t.status!=="done"?`<button class="btn green" onclick="completeTask('${esc(t.id)}')">Tamamla</button>`:""}
-<button class="btn red" onclick="deleteTask('${esc(t.id)}')">Sil</button>
-</div>
-</div>`).join(""):empty("Henüz görev yok.");
-
-$("reportList").innerHTML=reports.length?reports.map(r=>`
-<div class="report">
-<strong>${esc(r.title)}</strong>
-<p>${esc(r.text)}</p>
-<small>${esc(employeeName(r.employee))} · ${esc(r.date)}</small>
-</div>`).join(""):empty("Henüz rapor yok.");
-
-const pending=approvals.filter(a=>a.status==="pending");
-
-$("approvalList").innerHTML=pending.length?pending.map(a=>`
-<div class="task">
-<div>
-<strong>${esc(a.title)}</strong>
-<small>${esc(a.detail)}</small>
-</div>
-<div class="actions">
-<button class="btn green" onclick="decide('${esc(a.id)}','approved')">Onayla</button>
-<button class="btn red" onclick="decide('${esc(a.id)}','rejected')">Reddet</button>
-</div>
-</div>`).join(""):empty("Bekleyen karar yok.");
-
-$("decisionHistory").innerHTML=decisions.length?decisions.map(d=>`
-<div class="report">
-<strong>${esc(d.title)}</strong>
-<p>${d.status==="approved"?"Onaylandı":"Reddedildi"}</p>
-</div>`).join(""):empty("Henüz karar verilmedi.");
-
-function activityHTML(items){
-return items.length?items.map(a=>`
-<div class="report">
-${esc(a.message)}<br>
-<small>${esc(a.time)}</small>
-</div>`).join(""):empty("Henüz aktivite yok.");
+// Yaka ve kravat
+if(s.style==="suit"){
+path("M-9 -19 L0 2 L9 -19Z","#f2f3f5",b);
+path("M-3 -16 L3 -16 L4 -3 L0 5 L-4 -3Z","#a43d43",b);
+}else{
+path("M-7 -19 Q0 -9 7 -19","#e5d8cb",b);
 }
 
-$("activityList").innerHTML=activityHTML(activity);
-$("recentActivity").innerHTML=activityHTML(activity.slice(0,3));
+// Yüz ve saç
+const h=el("g",{class:"head"},b);
+ellipse(-13,-37,4,6,s.skin,h);
+ellipse(13,-37,4,6,s.skin,h);
+ellipse(0,-39,13,17,s.skin,h);
+ellipse(-5,-40,7,13,"#ffffff13",h);
+
+path("M-13 -39 Q-19 -57 0 -57 Q17 -57 14 -38 L9 -46 Q0 -42 -9 -49Z",s.hair,h);
+
+if(s.gender==="f"){
+path("M-13 -48 Q-18 -36 -12 -24 L-8 -33 L-9 -49Z",s.hair,h);
+if(s.style==="long"){
+path("M11 -48 Q20 -36 15 -16 L9 -21 L12 -37Z",s.hair,h);
+}
 }
 
-function assign(id){
-$("taskEmployee").value=id;
-openModal("taskModal");
+// Kaşlar ve gözler
+line(-9,-40,-3,-41,s.hair,1.4,h);
+line(3,-41,9,-40,s.hair,1.4,h);
+ellipse(-6,-37,3,2,"#fff",h);
+ellipse(6,-37,3,2,"#fff",h);
+ellipse(-5,-37,1.4,1.7,"#302b29",h);
+ellipse(7,-37,1.4,1.7,"#302b29",h);
+
+// Burun ve ağız
+path("M0 -37 L-2 -32 L2 -32Z","#a66c5044",h);
+line(-3,-27,4,-27,s.gender==="f"?"#b45d62":"#935e4e",1.5,h);
+
+if(s.style==="beard"){
+path("M-12 -32 Q0 -22 12 -32 L9 -24 Q0 -16 -9 -24Z",s.hair,h);
 }
 
-$("taskForm").addEventListener("submit",e=>{
-e.preventDefault();
-const title=$("taskTitle").value.trim();
-if(!title)return;
-tasks.unshift({
-id:uid(),
-title,
-employee:$("taskEmployee").value,
-priority:$("taskPriority").value,
-description:$("taskDescription").value,
-status:"pending"
-});
-log("Yeni görev: "+title);
-save();
-e.target.reset();
-closeModal("taskModal");
-showPage("tasks");
-});
-
-$("reportForm").addEventListener("submit",e=>{
-e.preventDefault();
-reports.unshift({
-id:uid(),
-title:$("reportTitle").value,
-employee:$("reportEmployee").value,
-text:$("reportText").value,
-date:date()
-});
-log("Yeni rapor eklendi.");
-save();
-e.target.reset();
-closeModal("reportModal");
-});
-
-$("approvalForm").addEventListener("submit",e=>{
-e.preventDefault();
-approvals.unshift({
-id:uid(),
-title:$("approvalTitle").value,
-detail:$("approvalDetail").value,
-status:"pending"
-});
-log("Yeni onay talebi oluşturuldu.");
-save();
-e.target.reset();
-closeModal("approvalModal");
-});
-
-function completeTask(id){
-const task=tasks.find(t=>t.id===id);
-if(!task)return;
-task.status="done";
-log(task.title+" tamamlandı.");
-save();
+if(s.style==="glasses"){
+for(const x of [-11,2]){
+el("rect",{x,y:-41,width:10,height:8,rx:2,fill:"none",stroke:"#26313b","stroke-width":1.5},h);
+}
+line(-1,-38,2,-38,"#26313b",1.5,h);
 }
 
-function deleteTask(id){
-if(!confirm("Görev silinsin mi?"))return;
-tasks=tasks.filter(t=>t.id!==id);
-log("Bir görev silindi.");
-save();
+// Kollar ve eller
+const arms=el("g",{class:"typing"},b);
+line(-14,-10,-22,2,s.shirt,9,arms);
+line(-22,2,-17,9,s.skin,7,arms);
+line(14,-10,22,2,s.shirt,9,arms);
+line(22,2,17,9,s.skin,7,arms);
+ellipse(-17,9,5,4,s.skin,arms);
+ellipse(17,9,5,4,s.skin,arms);
 }
 
-function decide(id,status){
-const a=approvals.find(a=>a.id===id);
-if(!a)return;
-a.status=status;
-decisions.unshift({
-title:a.title,
-status,
-date:date()
-});
-log(a.title+" — "+(status==="approved"?"Onaylandı":"Reddedildi"));
-save();
+function worker(s){
+const x=s.x,y=s.y;
+const g=el("g",{class:"worker",tabindex:0,role:"button","aria-label":s.name},scene);
+
+// Ofis koltuğu
+box(x+.65,y+.9,.65,.65,12,0,metal,g);
+box(x+.65,y+1.42,.65,.15,32,12,metal,g);
+
+// Masa
+for(const dx of [.08,1.65]){
+for(const dy of [.08,.65]){
+box(x+dx,y+dy,.12,.12,30,0,metal,g);
+}}
+box(x,y,1.85,.85,5,30,wood,g,"deskTop");
+
+// İnsan karakteri
+person(s,g);
+
+// Bilgisayar
+box(x+.62,y+.12,.55,.34,3,35,metal,g);
+box(x+.65,y+.19,.48,.12,22,38,["#334155","#182334","#263548"],g);
+poly([[x+.67,y+.32,42],[x+1.11,y+.32,42],[x+1.11,y+.32,58],[x+.67,y+.32,58]],"#4396b7",g,"screen");
+box(x+.55,y+.56,.72,.17,2,35,metal,g);
+
+// Kahve ve not defteri
+box(x+1.55,y+.32,.17,.17,7,35,["#fff","#c7d0d5","#dfe7eb"],g);
+box(x+.15,y+.2,.28,.35,2,35,["#e9edf1","#9ca9b7","#c5cdd5"],g);
+
+label(x+.95,y+1.15,108,s.name,g);
+
+function inspect(){
+document.getElementById("info").textContent=
+s.name+" — "+s.job+" | Simülasyon modu. API bağlantısı bekleniyor.";
+}
+g.addEventListener("click",inspect);
+g.addEventListener("keydown",e=>{
+if(e.key==="Enter"||e.key===" "){
+e.preventDefault();inspect();
+}});
 }
 
-render();
+function meeting(){
+const x=9.1,y=4.5;
+box(x+.45,y+.8,.4,.8,29,0,metal);
+box(x,y,1.3,2.5,5,29,wood);
+for(let i=0;i<3;i++){
+box(x-.45,y+i*.85,.4,.55,15,0,metal);
+box(x+1.4,y+i*.85,.4,.55,15,0,metal);
+}
+label(x+.65,y+1.25,48,"Toplantı",scene);
+}
+
+const objects=staff.map(s=>({
+depth:s.x+s.y,draw:()=>worker(s)
+}));
+
+objects.push(
+{depth:1,draw:()=>plant(.5,.5)},
+{depth:10,draw:()=>plant(9.8,.5)},
+{depth:14,draw:meeting},
+{depth:19,draw:()=>plant(9.8,9.2)},
+{depth:10,draw:()=>plant(.5,9.5)}
+);
+
+objects.sort((a,b)=>a.depth-b.depth).forEach(o=>o.draw());
+
+let scale=100;
+function zoom(n){
+scale=Math.max(70,Math.min(200,scale+n));
+document.getElementById("office").style.width=scale+"%";
+}
 </script>
 </body>
 </html>
