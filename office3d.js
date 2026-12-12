@@ -20,7 +20,7 @@ function human(x,z,f,c,skin,hair,id,angle=Math.PI){
  const g=new T.Group();g.position.set(x,0,z);g.rotation.y=angle;g.userData.id=id;scene.add(g);targets.push(g);
  people.push({g,id,key:f?(id==='design'?'carla':'claudia'):'eric'});return g;
 }
-const employees=[['software','Yazılım',-8,0,false,0x416b9c],['design','Tasarım',0,0,true,0x9c6b9e],['research','Araştırma',8,0,false,0x408f8d],['security','Güvenlik',-8,4,false,0x884d4d],['testing','Test',0,4,false,0xc18b48],['marketing','Pazarlama',8,4,false,0x43876b],['finance','Finans',4,7,false,0x596b85]];for(const [id,n,x,z,f,c] of employees){desk(x,z);human(x,z+.8,f,c,0xd9a486,f?0x65402b:0x342b27,id);label(id,n,x,1.8,z+.8);box(x-1.5,.9,z,.07,1.8,2.4,mat(0x8196a4));box(x,.99,z-.67,2.8,.55,.07,mat(0x8196a4))}desk(-8,-6.1,3.6,Math.PI);human(-8,-7,false,0,0,0,'boss',0);label('boss','Patron',-8,1.8,-7);desk(0,-6.1,3.6,Math.PI);human(0,-7,false,0,0,0,'ceo',0);label('ceo','Genel müdür',0,1.8,-7);box(8,.83,-6.6,4.4,.15,2,wood);box(8,.4,-6.6,.5,.8,.5,dark);for(let x=6.5;x<=9.5;x+=1){chair(x,-5.2);chair(x,-8)}label('meeting','Toplantı odası',8,2.9,-6.5);for(const [x,z] of [[-11,-3],[11,-3],[-11,7],[11,7]]){cyl(x,.3,z,.35,.6,white);for(let j=0;j<5;j++)ball(x+Math.sin(j*2)*.25,.8+j*.12,z+Math.cos(j*2)*.25,.28,mat(0x397b50),scene,[.8,1.4,.8])}box(-5,.35,7.5,3,.7,1,blue);box(-5,.85,8,3,.7,.2,blue);box(-1,.5,7.5,2,.1,1,wood);box(5,.5,8,3,1,.8,white);box(5,1.3,8,.6,.6,.5,dark);
+const employees=[['software','Yazılım',-8,0,false,0x416b9c],['design','Tasarım',0,0,true,0x9c6b9e],['research','Araştırma',8,0,false,0x408f8d],['security','Güvenlik',-8,4,false,0x884d4d],['testing','Test',0,4,false,0xc18b48],['marketing','Pazarlama',8,4,false,0x43876b],['finance','Finans',4,7,false,0x596b85]];for(const [id,n,x,z,f,c] of employees){desk(x,z);human(x,z+.8,f,c,0xd9a486,f?0x65402b:0x342b27,id);label(id,n,x,1.8,z+.8);box(x-1.5,.9,z,.07,1.8,2.4,mat(0x8196a4));box(x,.99,z-.67,2.8,.55,.07,mat(0x8196a4))}desk(-8,-6.1,3.6,Math.PI);human(-8,-7,false,0,0,0,'boss',0);label('boss','Patron',-8,1.8,-7);desk(0,-6.1,3.6,Math.PI);human(0,-7,false,0,0,0,'ceo',0);label('ceo','Genel müdür',0,1.8,-7);box(8,.83,-6.6,4.4,.15,2,wood);box(8,.4,-6.6,.5,.8,.5,dark);for(let x=6.5;x<=9.5;x+=1){chair(x,-5.2);chair(x,-8)}label('meeting','Toplantı odası',8,2.9,-6.5);for(const [x,z] of [[-11,-3],[11,-3],[-11,7],[11,7]]){cyl(x,.3,z,.35,.6,white);for(let j=0;j<5;j++)ball(x+Math.sin(j*2)*.25,.8+j*.12,z+Math.cos(j*2)*.25,.28,mat(0x397b50),scene,[.8,1.4,.8])}
 // Detailed interior finishes and selectable rooms.
 const carpet=mat(0x52636b), brass=mat(0xbda477), leaf=mat(0x315e40);
 for(const x of [-8,0,8]){box(x,.035,-6.5,6.4,.035,5.2,carpet);for(const z of [-9.25,-3.75]){for(let dx=-3;dx<=3;dx+=1.5)box(x+dx,1.35,z,.045,2.7,.065,dark);}box(x,2.65,-3.7,6.5,.07,.09,dark);}
@@ -41,8 +41,8 @@ for(const [id,n,x,z] of employees){
 }
 for(const x of [-8,0,8]){box(x,2.65,-6.5,3.8,.06,.15,warm);box(x,2.65,-7.7,3.8,.06,.15,warm);}
 for(const x of [-8,0]){box(x,.91,-6.5,1.6,.025,.7,black);box(x+1.2,1.02,-6.6,.22,.22,.22,paper);}
-box(-5,.08,7.3,5.4,.05,3.3,carpet);for(const x of [-6,-5,-4])box(x,.75,7.55,.9,.22,.8,fabric);for(const x of [-6.5,-3.5])box(x,.65,7.6,.22,.65,1.05,fabric);
-box(-1,.56,7.5,.8,.035,.5,paper);cyl(-.7,.65,7.6,.10,.16,white);
+
+
 for(let i=0;i<4;i++){box(10.9,.65+i*.35,8.1,.9,.05,.65,oak);for(let j=0;j<4;j++)box(10.65+j*.15,.8+i*.35,8.1,.11,.25,.28,mat([0x526e86,0xb38b63,0x738b79,0xd8d4c9][j]));}
 
 const ray=new T.Raycaster(),pointer=new T.Vector2();let down;renderer.domElement.addEventListener('pointerdown',e=>down=[e.clientX,e.clientY]);renderer.domElement.addEventListener('pointerup',e=>{if(!down||Math.hypot(e.clientX-down[0],e.clientY-down[1])>7)return;const r=renderer.domElement.getBoundingClientRect();pointer.set((e.clientX-r.left)/r.width*2-1,-(e.clientY-r.top)/r.height*2+1);ray.setFromCamera(pointer,camera);const hits=ray.intersectObjects(targets,true);if(hits.length){let o=hits[0].object;while(o&&!o.userData.id)o=o.parent;if(o)window.inspect(o.userData.id);}});
@@ -72,4 +72,19 @@ function pose(){if(!motion)return;motion.src.updateMatrixWorld(true);for(const r
  if(tb.hip){const hip=tb.hip.getWorldPosition(new T.Vector3());p.g.position.y+=.56-hip.y;p.g.updateMatrixWorld(true);}
  }}
 const clock=new T.Clock();function motionTick(){requestAnimationFrame(motionTick);const dt=Math.min(clock.getDelta(),.05);if(motion){motion.mixer.update(dt);if(typingMotion)typingMotion.mixer.update(dt);pose();}}motionTick();
-Promise.all([loadFurniture('desk'),loadFurniture('chair'),loadMotion(),loadMotion('typing'),...['eric','carla'].map(loadPerson)]).then(()=>{assetStatus.textContent=failures.length?'Bazı varlıklar yüklenemedi: '+failures.join(', '):'3D modeller yüklendi · Oturma ve yazma animasyonları deneysel';});
+
+async function loadDecor(kind, placements){
+ try {
+ const base=(await gltf.loadAsync('./assets/'+kind+'.glb')).scene;
+ for(const [x,z,w,h,d,angle] of placements){
+ const o=base.clone(true);o.updateMatrixWorld(true);
+ const b=new T.Box3().setFromObject(o), size=b.getSize(new T.Vector3());
+ const factor=Math.min(w/Math.max(size.x,.001),h/Math.max(size.y,.001),d/Math.max(size.z,.001));
+ o.scale.multiplyScalar(factor);o.updateMatrixWorld(true);
+ const bb=new T.Box3().setFromObject(o), c=bb.getCenter(new T.Vector3());
+ o.position.add(new T.Vector3(-c.x,-bb.min.y,-c.z));
+ const g=new T.Group();g.position.set(x,.045,z);g.rotation.y=angle;g.add(o);scene.add(g);shadows(g);
+ }
+ }catch(e){failures.push(kind);console.error('Dekor:',kind,e);}
+}
+Promise.all([loadDecor('tree',[[10.5,7.4,1.5,2.7,1.5,0]]),loadDecor('table',[[-5,6.5,1.6,.65,.9,0]]),loadDecor('couch',[[-5,8.2,3.4,1.25,1.3,Math.PI]]),loadDecor('kitchen',[[-10.7,6.5,3.8,2.6,1.6,Math.PI/2]]),loadDecor('rug',[[-5,7.4,4.8,.07,3.1,0],[-8,-6.5,5.5,.07,4.5,0]]),loadFurniture('desk'),loadFurniture('chair'),loadMotion(),loadMotion('typing'),...['eric','carla','claudia'].map(loadPerson)]).then(()=>{assetStatus.textContent=failures.length?'Bazı varlıklar yüklenemedi: '+failures.join(', '):'3D modeller yüklendi · Oturma ve yazma animasyonları deneysel';});
