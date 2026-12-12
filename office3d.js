@@ -1119,3 +1119,21 @@ function cleanOfficeV11() {
 }
 
 requestAnimationFrame(cleanOfficeV11);
+function rotateCouchFinal() {
+  if (assetStatus.textContent.includes('yükleniyor')) {
+    requestAnimationFrame(rotateCouchFinal);
+    return;
+  }
+
+  for (const obj of scene.children) {
+    if (
+      obj.isGroup &&
+      Math.abs(obj.position.x + 4.5) < 0.02 &&
+      Math.abs(obj.position.z - 8.2) < 0.02
+    ) {
+      obj.rotation.y = Math.PI / 2;
+    }
+  }
+}
+
+requestAnimationFrame(rotateCouchFinal);
