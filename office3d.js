@@ -1131,7 +1131,7 @@ function rotateCouchFinal() {
       Math.abs(obj.position.x + 4.5) < 0.02 &&
       Math.abs(obj.position.z - 8.2) < 0.02
     ) {
-      obj.rotation.y = Math.PI / 2;
+      obj.rotation.y = Math.PI * 1.5;;
     }
   }
 }
