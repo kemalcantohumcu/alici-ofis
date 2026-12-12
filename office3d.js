@@ -982,3 +982,140 @@ Promise.all([
  }
 
 });
+
+// V11 - CLEAN OFFICE
+
+function cleanOfficeV11() {
+
+  if (assetStatus.textContent.includes('yükleniyor')) {
+    requestAnimationFrame(cleanOfficeV11);
+    return;
+  }
+
+  const stations = [
+    ...employees.map(e => ({
+      id: e[0],
+      x: e[2],
+      z: e[3],
+      dir: 1
+    })),
+    {id:'boss', x:-8, z:-6.1, dir:-1},
+    {id:'ceo', x:0, z:-6.1, dir:-1}
+  ];
+
+  for (const s of stations) {
+
+    const person = people.find(p => p.id === s.id);
+
+    // Yapay masa aksesuarlarini tamamen kaldir
+
+    for (const obj of [...scene.children]) {
+
+      if (
+        obj.isGroup &&
+        !obj.userData.id &&
+        Math.abs(obj.position.x-s.x)<0.02 &&
+        Math.abs(obj.position.z-s.z)<0.02 &&
+        obj.children.length>0 &&
+        obj.children.every(c =>
+          c.isMesh &&
+          c.geometry?.type==='BoxGeometry'
+        )
+      ) {
+        scene.remove(obj);
+      }
+
+      // Yapay dolaplar ve aydinlatmalar
+
+      if (
+        obj.isMesh &&
+        obj.geometry?.type==='BoxGeometry'
+      ) {
+
+        const dx=Math.abs(obj.position.x-s.x);
+        const dz=Math.abs(obj.position.z-s.z);
+
+        if (obj.material===warm) {
+          scene.remove(obj);
+          continue;
+        }
+
+        if (
+          dx<1.5 &&
+          dz<0.5 &&
+          dx>0.8 &&
+          obj.position.y<0.8 &&
+          (obj.material===white ||
+           obj.material===black)
+        ) {
+          scene.remove(obj);
+        }
+      }
+    }
+
+    // Sandalye ve karakter hizalamasi
+
+    const seatZ=s.z+s.dir*0.85;
+
+    for (const obj of scene.children) {
+
+      if (
+        obj.isGroup &&
+        !obj.userData.id &&
+        Math.abs(obj.position.x-s.x)<0.03
+      ) {
+
+        const distance=
+          (obj.position.z-s.z)*s.dir;
+
+        if (distance>0.65 && distance<1.4) {
+          obj.position.z=seatZ;
+        }
+      }
+    }
+
+    if (person) {
+      person.g.position.z=seatZ;
+    }
+
+    const l=labels.find(v=>v.id===s.id);
+
+    if(l) {
+      l.v.z=seatZ;
+    }
+  }
+
+  // Koltuk ve mutfak yonleri
+
+  for (const obj of scene.children) {
+
+    if (!obj.isGroup || obj.userData.id) continue;
+
+    const x=obj.position.x;
+    const z=obj.position.z;
+
+    if (
+      Math.abs(x+4.5)<0.02 &&
+      Math.abs(z-8.2)<0.02
+    ) {
+      obj.rotation.y=Math.PI;
+    }
+
+    if (
+      Math.abs(x+10.4)<0.02 &&
+      Math.abs(z-6.1)<0.02
+    ) {
+      obj.rotation.y=-Math.PI/2;
+    }
+  }
+
+  camera.position.set(23,29,33);
+  controls.target.set(0,0,0);
+  controls.update();
+
+  if (!assetStatus.textContent.includes('yüklenemedi')) {
+    assetStatus.textContent='3D Ofis V11 - Clean Office';
+  }
+}
+
+requestAnimationFrame(cleanOfficeV11);
