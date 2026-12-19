@@ -3,6 +3,7 @@
   "main": "worker.js",
   "compatibility_date": "2026-12-19",
   "preview_urls": true,
+  "previews": {},
   "assets": {
     "directory": "./",
     "binding": "ASSETS"
